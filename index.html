@@ -296,6 +296,24 @@
 
     @media(max-width:800px){.navlinks,.nav-right{display:none!important}.mobile-nav-toggle{display:inline-flex}.hero{padding:65px 0 80px}.hero-grid,.manifesto,.contact,.faq-grid{grid-template-columns:1fr;gap:50px}.hero h1{font-size:clamp(46px,14vw,76px)}.hero p{font-size:18px}.orb{width:260px}.projects,.client-grid{grid-template-columns:1fr}.wide{grid-column:auto}.section-head{display:block}.section-head p{margin-top:16px}.footer{display:block}.footer div+div{margin-top:12px}.faq-grid{gap:14px}} 
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb,.orbit,.orb-core,.dot{animation:none}.reveal{opacity:1;transform:none;transition:none}.card.reveal,.client.reveal{transform:none!important}.btn,.card,.client{transition:none}.scroll-progress-bar{transition:none}.theme-switch-thumb{transition:none}.navlinks,.nav-right{animation:none!important;opacity:1!important;transform:none!important}.navlinks a,.navlinks a::after{transition:none;transform:none}.hero-scroll-indicator svg{animation:none!important}.copy-toast{transition:none!important}.back-to-top{transition:none!important}.back-to-top .progress-ring-fill{transition:none!important}.back-to-top:hover .arrow-icon{transform:none!important}.mobile-drawer-overlay{transition:none!important}.mobile-drawer{transition:none!important}}
+    /* Temporary minimal homepage mode: keep brand + hero only. */
+    .navlinks,
+    .nav-right,
+    .mobile-nav-toggle,
+    #mobileDrawer,
+    #mobileDrawerOverlay,
+    .scroll-progress-track,
+    main > section:not(.hero),
+    .hero-scroll-indicator,
+    .footer,
+    #copyToast,
+    #langToast,
+    #backToTop {
+      display: none !important;
+    }
+    .hero .actions .btn.primary {
+      display: none !important;
+    }
   </style>
 <script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
 </head>
