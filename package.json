@@ -1,6 +1,6 @@
 {
   "name": "the-calm-engineer",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,8 +8,5 @@
     "build": "node -e \"console.log('Build completed')\"",
     "lint": "node -e \"console.log('Lint passed')\"",
     "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.21.2"
   }
 }

@@ -23,6 +23,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="alternate" type="text/plain" title="LLMs Summary" href="/llms.txt">
+  <link rel="alternate" type="application/atom+xml" title="Sumit G — Engineering Guides" href="/feed.xml">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Sumit G | AI &amp; UI/UX Systems Architect — Bhavnagar, Gujarat (CCA-F)">
@@ -295,8 +296,12 @@
     [data-theme="light"] .theme-switch-track{background:#6d28d9}
     [data-theme="light"] .theme-switch-thumb{transform:translateX(13px)}
 
+    .mobile-bar{display:none}
     @media(max-width:860px){
       .navlinks{display:none}
+      .mobile-bar{display:flex;gap:8px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      .mobile-bar::-webkit-scrollbar{display:none}
+      .mobile-bar a{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
       .hero-grid,.grid-2,.grid-4,.manifesto,.faq-grid,.contact{grid-template-columns:1fr}
       .section-head{display:block}
       .section-head p{margin-top:12px}
@@ -314,6 +319,7 @@
       <nav class="navlinks" aria-label="Primary navigation">
         <a href="#credentials">Credentials</a>
         <a href="#guides">Guides</a>
+        <a href="/mcp-token-and-ui-benchmarks.html">Benchmarks</a>
         <a href="#projects">Open Source</a>
         <a href="#faq">FAQ</a>
         <a href="#connect">Connect</a>
@@ -325,6 +331,14 @@
         </button>
       </div>
     </header>
+    <nav class="mobile-bar" aria-label="Mobile quick links">
+      <a href="/claude-certified-architect-guide.html">CCA-F Guide</a>
+      <a href="/ui-ux-design-systems-guide.html">UI/UX Systems</a>
+      <a href="/mcp-token-and-ui-benchmarks.html">Benchmarks</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#projects">Open Source</a>
+      <a href="#connect">Connect</a>
+    </nav>
 
     <main>
       <section class="hero" style="border-top:0">
@@ -561,6 +575,7 @@
       <div>© 2026 <strong>Sumit G</strong> · Bhavnagar, Gujarat, India</div>
       <div>
         <a href="/insights.html">Guides</a> ·
+        <a href="/feed.xml">Feed</a> ·
         <a href="/llms.txt">llms.txt</a> ·
         <a href="/llms-full.txt">llms-full.txt</a> ·
         <a href="/privacy.html">Privacy</a>

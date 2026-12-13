@@ -1,34 +1,37 @@
-import express from 'express';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PORT = Number(process.env.PORT || 3000);
 
-const app = express();
-const PORT = 3000;
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp'
+};
 
-// Serve static assets from project root
-app.use(express.static(__dirname));
-
-// Route handlers
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-app.get('/hotels', (req, res) => {
-  res.sendFile(path.join(__dirname, 'hotels.html'));
-});
-
-app.get('/ads.txt', (req, res) => {
-  res.type('text/plain').sendFile(path.join(__dirname, 'ads.txt'));
-});
-
-// Fallback for subpaths
-app.use((req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running at http://0.0.0.0:${PORT}`);
+http.createServer((req, res) => {
+  const urlPath = (req.url || '/').split('?')[0];
+  const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  const safePath = path.resolve(__dirname, rel);
+  if (!safePath.startsWith(__dirname) || !fs.existsSync(safePath) || fs.statSync(safePath).isDirectory()) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
+    return;
+  }
+  const ext = path.extname(safePath).toLowerCase();
+  res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+  fs.createReadStream(safePath).pipe(res);
+}).listen(PORT, '127.0.0.1', () => {
+  console.log(`Static preview running at http://127.0.0.1:${PORT}`);
 });

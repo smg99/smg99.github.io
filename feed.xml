@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Sumit G — AI, Claude &amp; UI/UX Architecture Guides</title>
+  <subtitle>Practitioner engineering guides, Anthropic CCA-F notes, UI/UX design systems playbooks, and measured benchmarks from Bhavnagar, Gujarat.</subtitle>
+  <link href="https://smg99.github.io/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://smg99.github.io/" rel="alternate" type="text/html"/>
+  <id>https://smg99.github.io/</id>
+  <updated>2026-12-13T05:00:00Z</updated>
+  <author>
+    <name>Sumit G</name>
+    <uri>https://smg99.github.io/</uri>
+  </author>
+
+  <entry>
+    <title>Original 2026 Benchmarks: MCP Tool-Surface Token Overhead &amp; UI/UX DOM Layout</title>
+    <link href="https://smg99.github.io/mcp-token-and-ui-benchmarks.html" rel="alternate" type="text/html"/>
+    <id>https://smg99.github.io/mcp-token-and-ui-benchmarks.html</id>
+    <updated>2026-12-13T05:00:00Z</updated>
+    <summary>Reproducible measurements showing scoping MCP tools cuts 10-turn input tokens by 96.7% (356,448 to 11,668 tokens), virtualizing 2,000-row tables speeds layout 148x, and batching DOM reads cuts forced layout latency by 96.7%.</summary>
+  </entry>
+
+  <entry>
+    <title>Claude Certified Architect – Foundations (CCA-F / CCAR-F) Practitioner Guide</title>
+    <link href="https://smg99.github.io/claude-certified-architect-guide.html" rel="alternate" type="text/html"/>
+    <id>https://smg99.github.io/claude-certified-architect-guide.html</id>
+    <updated>2026-12-13T04:45:00Z</updated>
+    <summary>Architecture decision matrices, exam blueprint weights, workflow vs. autonomous agent trade-offs, deterministic lifecycle hooks, MCP tool boundaries, and a 4-week preparation roadmap for Anthropic's CCA-F exam.</summary>
+  </entry>
+
+  <entry>
+    <title>UI/UX Engineering &amp; Design Systems Architecture Guide</title>
+    <link href="https://smg99.github.io/ui-ux-design-systems-guide.html" rel="alternate" type="text/html"/>
+    <id>https://smg99.github.io/ui-ux-design-systems-guide.html</id>
+    <updated>2026-12-13T04:30:00Z</updated>
+    <summary>3-tier Figma-to-code design tokens, composable React/Angular/Vue component APIs, WCAG 2.2 AA accessibility invariants, and AST-detected Core Web Vitals optimization.</summary>
+  </entry>
+
+  <entry>
+    <title>Production MCP &amp; Agentic Engineering Workflows Guide</title>
+    <link href="https://smg99.github.io/mcp-agentic-workflows-guide.html" rel="alternate" type="text/html"/>
+    <id>https://smg99.github.io/mcp-agentic-workflows-guide.html</id>
+    <updated>2026-12-13T04:15:00Z</updated>
+    <summary>Separating deterministic AST/domain cores from MCP transports, enforcing explicit human confirmation gates at irreversible boundaries, and hardening production agentic delivery pipelines.</summary>
+  </entry>
+
+  <entry>
+    <title>AI Architecture &amp; UI/UX Engineering Notes from Bhavnagar, Gujarat</title>
+    <link href="https://smg99.github.io/bhavnagar-engineering-notes.html" rel="alternate" type="text/html"/>
+    <id>https://smg99.github.io/bhavnagar-engineering-notes.html</id>
+    <updated>2026-12-13T04:00:00Z</updated>
+    <summary>Enterprise AI architecture, Anthropic Claude (CCA-F) patterns, UI/UX design systems, and upstream open-source contributions to TypeScript, React Docs, Storybook, and Hugging Face from Bhavnagar, Gujarat.</summary>
+  </entry>
+</feed>
