@@ -1,14 +1,25 @@
 {
   "redirects": [
     {
-      "source": "/(.*)",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "smg99.vercel.app"
         }
       ],
-      "destination": "https://smg99.github.io/$1",
+      "destination": "https://smg99.github.io/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "smg99.vercel.app"
+        }
+      ],
+      "destination": "https://smg99.github.io/:path+",
       "permanent": true
     }
   ]
