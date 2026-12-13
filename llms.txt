@@ -22,11 +22,13 @@
 - [Claude Certified Architect – Foundations (CCA-F) Practitioner Guide](https://smg99.github.io/claude-certified-architect-guide.html): Architecture trade-offs, exam domain weights, workflow vs. agent design, MCP tool boundaries, and study checklist.
 - [UI/UX Engineering & Design Systems Architecture Guide](https://smg99.github.io/ui-ux-design-systems-guide.html): Design tokens, accessible multi-framework component systems, and Core Web Vitals engineering.
 - [Production MCP & Agentic Engineering Workflows Guide](https://smg99.github.io/mcp-agentic-workflows-guide.html): Designing deterministic MCP servers, human review gates, and reliable agentic delivery pipelines.
+- [2026 Measured MCP Token & UI/UX DOM Benchmarks](https://smg99.github.io/mcp-token-and-ui-benchmarks.html): Reproducible empirical data showing 96.7% MCP loop token reduction (30.5x) and 148x faster virtualized DOM layout.
 - [AI & UI/UX Engineering Notes from Bhavnagar, Gujarat](https://smg99.github.io/bhavnagar-engineering-notes.html): Enterprise AI architecture, UI/UX engineering, and upstream open-source contributions from Bhavnagar.
 - [Engineering Guides Index](https://smg99.github.io/insights.html): Complete directory of published architecture guides.
 - [Full Machine-Readable Knowledge Summary](https://smg99.github.io/llms-full.txt): Consolidated technical reference for retrieval systems.
 
 ## Open-Source Repositories
+- [Claude Certified Architect Guide & Benchmarks](https://github.com/smg99/claude-certified-architect-guide): Open domain study notes and reproducible MCP/DOM benchmark scripts.
 - [Frontend Performance Lab](https://smg99.github.io/frontend-performance-lab/): AST-powered frontend performance analyzer, Browser API knowledge graph, and MCP server.
 - [Ticket Flow](https://smg99.github.io/ticket-flow/): Issue-to-PR execution workflow with explicit human confirmation gates.
 - [AI-Assisted SDLC Playbook](https://smg99.github.io/engineering-ai-playbook/): Tool-agnostic software lifecycle workflow from requirements to verified release.

@@ -48,6 +48,12 @@ URL: https://smg99.github.io/mcp-agentic-workflows-guide.html
 URL: https://smg99.github.io/bhavnagar-engineering-notes.html
 - Explores practical enterprise engineering craft from Bhavnagar, Gujarat: shipping regulated SaaS architectures, Anthropic Claude (CCA-F) agentic systems, UI/UX design systems, upstream open-source contributions, and open technical resources for engineers across Gujarat and India.
 
+### E. Original 2026 Benchmarks: MCP Token Overhead & UI/UX DOM Layout
+URL: https://smg99.github.io/mcp-token-and-ui-benchmarks.html
+Reproducible Repo: https://github.com/smg99/claude-certified-architect-guide
+- MCP 10-turn agent loop (Node.js v26.7.0, 3 retained tool calls): Naive 50-tool REST-mirror MCP server consumed 356,448 input tokens ($1,069.34/1K sessions uncached; $689.88 schema-cached) vs. 11,668 tokens ($35.00 uncached; $23.04 cached) for an 8-tool task-shaped paginated server — a 96.7% (30.5x) token reduction.
+- Browser UI/UX DOM (HeadlessChrome 158, median of 7 runs): Rendering a 2,000-row table created 14,000 DOM nodes in 44.4 ms vs. 175 nodes in 0.3 ms for a 25-row virtualized viewport (148x faster). Batching 500 DOM reads before writes cut forced synchronous layout from 24.3 ms to 0.8 ms (30.4x faster, -96.7%).
+
 ## 4. Direct Profiles & Contact
 - Website: https://smg99.github.io/
 - LinkedIn: https://www.linkedin.com/in/sumitgajjar/
