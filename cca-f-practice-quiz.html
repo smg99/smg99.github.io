@@ -11,12 +11,14 @@
   <script src="/assets/theme.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claude Certified Architect (CCA-F) Interactive Practice Diagnostic — Sumit G</title>
-  <meta name="description" content="Free 15-question scenario-based interactive practice quiz for the Anthropic Claude Certified Architect – Foundations (CCA-F / CCAR-F) exam across all 5 domains, with instant scoring and architectural explanations.">
+  <title>CCA-F Interactive Practice Quiz (15 Scenarios) — Sumit G</title>
+  <meta name="description" content="Free 15-question scenario practice quiz for Anthropic's Claude Certified Architect – Foundations (CCA-F) exam across all 5 domains with instant scoring.">
   <meta name="author" content="Sumit G">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#09090b">
   <link rel="canonical" href="https://smg99.github.io/cca-f-practice-quiz.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/atom+xml" title="Sumit G — Engineering Guides" href="/feed.xml">
 
   <meta property="og:type" content="website">
@@ -47,7 +49,7 @@
     .progress-track{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
     .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
     .domain-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
-    .d-card{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px 14px}
+    .d-card{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
     .d-name{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
     .d-val{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--text)}
     .d-mini{height:5px;background:var(--bg);border-radius:999px;margin-top:8px;overflow:hidden}
@@ -73,6 +75,7 @@
     .action-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
     .btn-sm{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 15px;border-radius:999px;font:600 13.5px/1 'DM Sans',sans-serif;cursor:pointer}
     .btn-sm.primary{background:var(--accent);border-color:var(--accent);color:#09090b}
+    [data-theme="light"] .btn-sm.primary{color:#ffffff}
     .btn-sm:hover{border-color:var(--accent)}
   </style>
 
@@ -114,6 +117,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="/">Sumit G<span>.</span></a>
@@ -126,7 +130,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> <span>/</span> <a href="/claude-certified-architect-guide.html">CCA-F Guide</a> <span>/</span> <span>Practice Diagnostic</span>
       </nav>
@@ -185,7 +189,7 @@
       { id: 'd1', short: 'D1 · Agentic Arch', name: 'Domain 1: Agentic Architecture & Orchestration' },
       { id: 'd2', short: 'D2 · MCP & Tools', name: 'Domain 2: Tool Design & MCP Integration' },
       { id: 'd3', short: 'D3 · Claude Code', name: 'Domain 3: Claude Code & Context Hygiene' },
-      { id: 'd4', short: 'D4 · Prompts & JSON', name: 'Domain 4: Prompt Engineering & Structured Output' },
+      { id: 'd4', short: 'D4 · Prompts', name: 'Domain 4: Prompt Engineering & Structured Output' },
       { id: 'd5', short: 'D5 · Reliability', name: 'Domain 5: Context Management, Reliability & Evals' }
     ];
 
@@ -372,7 +376,11 @@
       }
     ];
 
-    var state = { filter: 'all', answers: {} };
+    var STORAGE_KEY = 'ccaf_quiz_answers_v1';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    var state = { filter: 'all', answers: saved };
+    function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.answers)); } catch (e) {} }
     var LETTERS = ['A', 'B', 'C', 'D'];
 
     function renderFilters() {
@@ -460,6 +468,7 @@
           var oi = Number(btn.getAttribute('data-opt'));
           if (state.answers[qid] !== undefined) return;
           state.answers[qid] = oi;
+          persist();
           renderScore();
           renderQuestions();
         });
@@ -468,6 +477,7 @@
 
     document.getElementById('btn-reset').addEventListener('click', function () {
       state.answers = {};
+      persist();
       renderScore();
       renderQuestions();
     });

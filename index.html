@@ -12,8 +12,8 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sumit G | AI &amp; UI/UX Systems Architect — Bhavnagar, Gujarat (Anthropic CCA-F)</title>
-  <meta name="description" content="Sumit G is a Software &amp; AI Systems Architect and UI/UX Design Engineer in Bhavnagar, Gujarat, India. Anthropic Claude Certified Architect – Foundations (CCA-F), 14+ years in enterprise architecture, MCP developer tools, design systems, and open-source contributions to TypeScript, React, Storybook, and Hugging Face.">
+  <title>Sumit G — AI &amp; UI/UX Systems Architect (Anthropic CCA-F)</title>
+  <meta name="description" content="Sumit G — Bhavnagar-based AI &amp; UI/UX Systems Architect, Anthropic CCA-F certified, MCP builder, and contributor to TypeScript, React, Storybook &amp; HF.">
   <meta name="author" content="Sumit G">
   <meta name="creator" content="Sumit G">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -21,6 +21,7 @@
   <meta name="theme-color" content="#09090b">
   <link rel="canonical" href="https://smg99.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="alternate" type="text/plain" title="LLMs Summary" href="/llms.txt">
   <link rel="alternate" type="application/atom+xml" title="Sumit G — Engineering Guides" href="/feed.xml">
@@ -312,12 +313,17 @@
       .section-head p{margin-top:12px}
       .orb{width:210px}
     }
+    :focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:4px}
+    .skip-link{position:absolute;left:-9999px;top:12px;z-index:999;background:var(--accent);color:#09090b;font-weight:700;padding:10px 16px;border-radius:999px}
+    [data-theme="light"] .skip-link{color:#ffffff}
+    .skip-link:focus{left:16px}
     @media(prefers-reduced-motion:reduce){
       .orb,.orb:before,.orb:after,.orbit{animation:none}
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="nav">
       <a class="brand" href="/">Sumit G<span>.</span></a>
@@ -347,7 +353,7 @@
       <a href="#projects">Open Source</a>
     </nav>
 
-    <main>
+    <main id="main">
       <section class="hero" style="border-top:0">
         <div class="hero-grid">
           <div>

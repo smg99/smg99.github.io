@@ -1,0 +1,14 @@
+/* TEAM */
+Author: Sumit G
+Role: Software & AI Systems Architect | UI/UX Design Engineer
+Location: Bhavnagar, Gujarat, India
+Website: https://smg99.github.io/
+GitHub: https://github.com/smg99
+LinkedIn: https://www.linkedin.com/in/sumitgajjar/
+X: https://x.com/thecalmengineer
+Contact: sumitg3767@gmail.com
+
+/* SITE */
+Standards: HTML5, CSS3, WCAG 2.2 AA, Schema.org JSON-LD, Atom 1.0, llms.txt
+Stack: Zero-dependency static HTML/CSS/JS on GitHub Pages
+Last update: 2026-12-13

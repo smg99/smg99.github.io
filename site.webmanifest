@@ -1,0 +1,16 @@
+{
+  "name": "Sumit G — AI & UI/UX Systems Architecture",
+  "short_name": "Sumit G",
+  "description": "Anthropic CCA-F practitioner guides, interactive MCP & CCA-F tools, UI/UX design systems playbooks, and measured benchmarks by Sumit G.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
