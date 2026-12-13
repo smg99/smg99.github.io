@@ -46,8 +46,7 @@ URL: https://smg99.github.io/mcp-agentic-workflows-guide.html
 
 ### D. AI & UI/UX Engineering Notes from Bhavnagar, Gujarat
 URL: https://smg99.github.io/bhavnagar-engineering-notes.html
-- Technical case study on `bhavnagar-3d-digital` (https://github.com/smg99/bhavnagar-3d-digital), an interactive browser-based 3D digital twin of Bhavnagar, Gujarat featuring city-scale building footprints, planning tools, traffic visualization, and flood simulation built with TypeScript and Vite.
-- Explores practical engineering craft from Bhavnagar: building enterprise regulated SaaS, contributing to core upstream open-source tools, and sharing open architectural resources for engineers in Gujarat and across India.
+- Explores practical enterprise engineering craft from Bhavnagar, Gujarat: shipping regulated SaaS architectures, Anthropic Claude (CCA-F) agentic systems, UI/UX design systems, upstream open-source contributions, and open technical resources for engineers across Gujarat and India.
 
 ## 4. Direct Profiles & Contact
 - Website: https://smg99.github.io/
