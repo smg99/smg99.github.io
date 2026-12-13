@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0849SPC1DB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0849SPC1DB');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production MCP &amp; Agentic Engineering Workflows Guide | Sumit G</title>
+  <meta name="description" content="How to architect deterministic Model Context Protocol (MCP) servers, human-in-the-loop review gates, and reliable AI-assisted SDLC pipelines in TypeScript and Node.js. By Anthropic CCA-F architect Sumit G.">
+  <meta name="author" content="Sumit G">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://smg99.github.io/mcp-agentic-workflows-guide.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Production MCP &amp; Agentic Engineering Workflows Guide">
+  <meta property="og:description" content="Deterministic MCP server architecture, human confirmation gates, and reliable agentic delivery pipelines backed by Ticket Flow and Frontend Performance Lab.">
+  <meta property="og:url" content="https://smg99.github.io/mcp-agentic-workflows-guide.html">
+  <meta property="og:site_name" content="Sumit G — Software, AI &amp; UI/UX Architecture">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:modified_time" content="2026-12-13">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/guide.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://smg99.github.io/mcp-agentic-workflows-guide.html#article",
+        "headline": "Production MCP & Agentic Engineering Workflows Guide",
+        "description": "Architectural patterns for deterministic Model Context Protocol (MCP) servers, human-in-the-loop approval gates, and reliable AI-assisted engineering delivery.",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://smg99.github.io/#person",
+          "name": "Sumit G",
+          "url": "https://smg99.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://smg99.github.io/#person",
+          "name": "Sumit G"
+        },
+        "mainEntityOfPage": "https://smg99.github.io/mcp-agentic-workflows-guide.html",
+        "about": [
+          "Model Context Protocol (MCP)",
+          "Agentic AI Architecture",
+          "AI-Assisted Software Engineering",
+          "Human-in-the-Loop Workflows",
+          "TypeScript"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smg99.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smg99.github.io/insights.html" },
+          { "@type": "ListItem", "position": 3, "name": "Production MCP & Agentic Workflows", "item": "https://smg99.github.io/mcp-agentic-workflows-guide.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes a Model Context Protocol (MCP) server production-ready?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A production MCP server separates deterministic domain logic from the transport layer, validates all tool arguments with strict schemas, caps output payload sizes to protect LLM context windows, returns structured error codes with recovery hints, and refuses irreversible side effects without explicit authorization."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should human confirmation gates sit in an AI-assisted software delivery pipeline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Automate reversible inner-loop steps—issue reading, branch creation, implementation, linting, and unit test execution—while placing explicit human confirmation gates before irreversible boundaries: git commits, pull request creation, external chat notifications, and production deployments."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">Sumit G<span>.</span></a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/claude-certified-architect-guide.html">CCA-F Guide</a>
+        <a href="/ui-ux-design-systems-guide.html">UI/UX Systems</a>
+        <a href="/mcp-agentic-workflows-guide.html" aria-current="page">MCP &amp; Agents</a>
+        <a href="/bhavnagar-engineering-notes.html">Bhavnagar Notes</a>
+      </nav>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/insights.html">Guides</a><span>/</span>
+      <span>Production MCP &amp; Agentic Workflows</span>
+    </nav>
+
+    <main>
+      <article>
+        <div class="meta-row">
+          <span class="pill accent">MCP &amp; Agentic Systems Architecture</span>
+          <span class="pill">Last updated: December 13, 2026</span>
+          <span>By <a href="/">Sumit G</a> · Bhavnagar, Gujarat, India</span>
+        </div>
+
+        <h1>Production MCP &amp; Agentic Engineering Workflows Guide</h1>
+        <p class="lead">Why reliable AI engineering systems look less like unbounded autonomous demos and more like deterministic developer tools wrapped with narrow Model Context Protocol (MCP) boundaries and explicit human approval gates.</p>
+
+        <div class="tldr">
+          <div class="tldr-label">Direct Summary</div>
+          <p><strong>Reliable agentic engineering workflows</strong> keep probabilistic reasoning strictly inside bounded inner loops (analysis, code editing, test triage) and enforce <strong>deterministic code</strong> at every boundary: typed MCP tools, static AST checks, automated test verification, and mandatory human confirmation before commits, pull requests, or releases.</p>
+        </div>
+
+        <h2 id="shared-engine">1. Architecture Pattern: One Deterministic Core, Three Interfaces</h2>
+        <p>When building developer-facing AI tooling, avoid duplicating business logic inside LLM prompts. In <a href="https://smg99.github.io/frontend-performance-lab/">Frontend Performance Lab</a>, a single deterministic Node.js + Babel AST engine powers three surfaces simultaneously—a web dashboard, a CLI, and a stdio MCP server—so humans and AI models inspect the exact same ground-truth findings.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Responsibility</th>
+                <th>Failure Mode Prevented</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Deterministic Core</strong></td>
+                <td>AST parsing, rule evaluation, structured diagnostics, knowledge graph queries.</td>
+                <td>Eliminates model hallucination on static code facts.</td>
+              </tr>
+              <tr>
+                <td><strong>MCP Transport Adapter</strong></td>
+                <td>Schema validation, response size budgets, structured error envelopes.</td>
+                <td>Prevents context overflow and ambiguous tool retries.</td>
+              </tr>
+              <tr>
+                <td><strong>Workflow Wrapper Scripts</strong></td>
+                <td>Dirty-tree checks, protected-branch refusals, sensitive-path blocks.</td>
+                <td>Guarantees policy compliance regardless of prompt drift.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="human-gates">2. Human-in-the-Loop Delivery Sequence (Ticket Flow Pattern)</h2>
+        <p>Enterprise engineering teams adopt AI workflows safely when autonomy stops at irreversible boundaries. The sequence implemented in <a href="https://smg99.github.io/ticket-flow/">Ticket Flow</a> and the <a href="https://smg99.github.io/engineering-ai-playbook/">AI-Assisted SDLC Playbook</a> enforces a strict 8-stage contract:</p>
+        <ol>
+          <li><strong>Fetch &amp; Verify Issue:</strong> Read the authoritative ticket; fail loudly if inputs or acceptance criteria are incomplete.</li>
+          <li><strong>Isolated Branch:</strong> Refuse dirty working trees and create a ticket-scoped branch from the resolved base.</li>
+          <li><strong>Focused Implementation + Tests:</strong> Ship minimal, path-scoped diffs accompanied by regression tests.</li>
+          <li><strong>Gate 1 — Explicit Human Confirm:</strong> Present diff summary, impact area, and passing test evidence. Never treat silence as approval.</li>
+          <li><strong>Path-Scoped Commit:</strong> Refuse protected branches (`main`/`master`) and block sensitive files (`.env`, keys).</li>
+          <li><strong>Gate 2 — Explicit Human Confirm:</strong> Verify PR title, base branch, and evidence before push/PR creation.</li>
+          <li><strong>Status = `awaiting_review`:</strong> Opening a PR is not "done"; completion follows the team’s review and QA definition of done.</li>
+          <li><strong>Optional Chat Notification:</strong> Only after explicit approval of both destination channel and exact message draft.</li>
+        </ol>
+
+        <h2 id="checklist">3. Production MCP Server Hardening Checklist</h2>
+        <ul>
+          <li><strong>Fail closed on missing configuration:</strong> Return clear non-zero exit codes or structured errors rather than inventing placeholder output.</li>
+          <li><strong>Keep tool schemas concise:</strong> Fewer than 12 focused tools per server, with explicit parameter enums and constraints.</li>
+          <li><strong>Make reads idempotent and writes explicit:</strong> Separate `inspect_*` / `analyze_*` tools from mutating tools and support `--dry-run` previews.</li>
+          <li><strong>Log structured evidence locally:</strong> Track commit SHAs, verification outputs, and blockers so every architectural decision stays auditable.</li>
+        </ul>
+
+        <h2 id="faq">4. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>What makes a Model Context Protocol (MCP) server production-ready?</summary>
+            <p>Strict schema validation, a deterministic core decoupled from the LLM, bounded response payloads, structured error codes with recovery hints, and zero silent fallbacks on mutating operations.</p>
+          </details>
+          <details>
+            <summary>Why use thin shell/TypeScript guardrails instead of putting all rules in a system prompt?</summary>
+            <p>System prompts are advisory and probabilistically followed. Deterministic wrappers and hooks guarantee hard safety invariants—like refusing commits on protected branches or blocking secret files—100% of the time.</p>
+          </details>
+        </div>
+
+        <aside class="author-box">
+          <h3>About the Author — Sumit G</h3>
+          <p>Sumit G is a Bhavnagar, Gujarat–based Software &amp; AI Systems Architect (Anthropic CCA-F) building open-source MCP developer tools, agentic engineering workflows, and enterprise frontend architectures.</p>
+          <div class="author-links">
+            <a href="/">Engineering Profile</a>
+            <a href="https://smg99.github.io/ticket-flow/" target="_blank" rel="noopener noreferrer">Ticket Flow ↗</a>
+            <a href="https://smg99.github.io/engineering-ai-playbook/" target="_blank" rel="noopener noreferrer">AI-Assisted SDLC Playbook ↗</a>
+            <a href="/claude-certified-architect-guide.html">CCA-F Guide →</a>
+          </div>
+        </aside>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Sumit G · Bhavnagar, Gujarat, India</span>
+      <span><a href="/">Home</a> · <a href="/insights.html">All Guides</a> · <a href="/llms.txt">llms.txt</a> · <a href="/privacy.html">Privacy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

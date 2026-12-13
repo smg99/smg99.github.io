@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0849SPC1DB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0849SPC1DB');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI/UX Engineering &amp; Design Systems Architecture Guide | Sumit G</title>
+  <meta name="description" content="Production UI/UX engineering and design systems playbook: Figma-to-code design tokens, accessible React/Angular/Vue component APIs, WCAG 2.2 AA, and Core Web Vitals optimization from Bhavnagar-based Frontend Architect Sumit G.">
+  <meta name="author" content="Sumit G">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://smg99.github.io/ui-ux-design-systems-guide.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="UI/UX Engineering &amp; Design Systems Architecture Guide">
+  <meta property="og:description" content="Design token architecture, WCAG 2.2 AA accessibility, Core Web Vitals targets, and multi-framework UI systems across React, Angular, Vue, and TypeScript.">
+  <meta property="og:url" content="https://smg99.github.io/ui-ux-design-systems-guide.html">
+  <meta property="og:site_name" content="Sumit G — Software, AI &amp; UI/UX Architecture">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:modified_time" content="2026-12-13">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/guide.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://smg99.github.io/ui-ux-design-systems-guide.html#article",
+        "headline": "UI/UX Engineering & Design Systems Architecture Guide",
+        "description": "How design engineers and frontend architects bridge Figma visual craft with accessible, sub-second React, Angular, and Vue design systems.",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://smg99.github.io/#person",
+          "name": "Sumit G",
+          "url": "https://smg99.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://smg99.github.io/#person",
+          "name": "Sumit G"
+        },
+        "mainEntityOfPage": "https://smg99.github.io/ui-ux-design-systems-guide.html",
+        "about": [
+          "UI/UX Engineering",
+          "Design Systems",
+          "Design Engineering",
+          "Core Web Vitals",
+          "Web Accessibility (WCAG)",
+          "React",
+          "Angular",
+          "Vue",
+          "Storybook"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smg99.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smg99.github.io/insights.html" },
+          { "@type": "ListItem", "position": 3, "name": "UI/UX Engineering & Design Systems", "item": "https://smg99.github.io/ui-ux-design-systems-guide.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between visual UI/UX design and UI/UX Design Engineering?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Visual UI/UX design produces static flows, wireframes, and Figma mockups. UI/UX Design Engineering owns the entire translation into production code—design tokens, accessible keyboard and screen-reader states, responsive interaction physics, component APIs, Storybook documentation, and Core Web Vitals performance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should design tokens be layered in an enterprise design system?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a three-tier token hierarchy: primitive tokens (raw colors, spacing scales, type ramps), semantic tokens (surface-primary, text-muted, focus-ring that enable dark/light and high-contrast theming), and component tokens (button-padding-x, input-border-error) exposed as CSS custom properties."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Core Web Vitals targets define a high-craft UI/UX in production?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Good production UX meets Google's Core Web Vitals thresholds at the 75th percentile of real user visits: Largest Contentful Paint (LCP) at or under 2.5 seconds, Interaction to Next Paint (INP) at or under 200 milliseconds, and Cumulative Layout Shift (CLS) at or under 0.1."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">Sumit G<span>.</span></a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/claude-certified-architect-guide.html">CCA-F Guide</a>
+        <a href="/ui-ux-design-systems-guide.html" aria-current="page">UI/UX Systems</a>
+        <a href="/mcp-agentic-workflows-guide.html">MCP &amp; Agents</a>
+        <a href="/bhavnagar-engineering-notes.html">Bhavnagar Notes</a>
+      </nav>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/insights.html">Guides</a><span>/</span>
+      <span>UI/UX Engineering &amp; Design Systems</span>
+    </nav>
+
+    <main>
+      <article>
+        <div class="meta-row">
+          <span class="pill accent">UI/UX &amp; Design Engineering Playbook</span>
+          <span class="pill">Last updated: December 13, 2026</span>
+          <span>By <a href="/">Sumit G</a> · Bhavnagar, Gujarat, India</span>
+        </div>
+
+        <h1>UI/UX Engineering &amp; Design Systems Architecture Guide</h1>
+        <p class="lead">Good UX is not static visual decoration—it is predictable state, sub-200ms interaction responsiveness, keyboard accessibility, and maintainable component architecture across React, Angular, Vue, and TypeScript.</p>
+
+        <div class="tldr">
+          <div class="tldr-label">Direct Summary</div>
+          <p><strong>UI/UX Engineering</strong> eliminates the handoff gap between Figma and production software. By combining a <strong>3-tier CSS token pipeline</strong>, <strong>accessible headless component primitives</strong>, <strong>Storybook contract testing</strong>, and <strong>AST-level Core Web Vitals checks</strong> (LCP &le; 2.5s, INP &le; 200ms, CLS &le; 0.1), engineering teams ship interfaces that stay fast and consistent across multiple product lines.</p>
+        </div>
+
+        <nav class="toc" aria-label="Table of contents">
+          <strong>On this page</strong>
+          <ol>
+            <li><a href="#token-architecture">3-Tier Design Token Pipeline (Figma to Code)</a></li>
+            <li><a href="#component-apis">Component API Design That Survives 5 Years</a></li>
+            <li><a href="#ux-performance">Core Web Vitals &amp; AST-Detected UI Performance Pitfalls</a></li>
+            <li><a href="#accessibility">WCAG 2.2 AA Accessibility Baseline</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="token-architecture">1. 3-Tier Design Token Pipeline (Figma to Code)</h2>
+        <p>Hard-coding hex colors and spacing literals inside components guarantees visual drift and makes dark mode or enterprise multi-brand theming painful. Structure tokens in three strictly separated layers exposed via standard CSS custom properties so React, Angular, and Vue apps consume the exact same source of truth.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Token Tier</th>
+                <th>Purpose</th>
+                <th>Example</th>
+                <th>Who Changes It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1: Primitive</strong></td>
+                <td>Raw design palette, spacing scale, typography ramp, radii.</td>
+                <td><code>--violet-500: #8b5cf6</code>, <code>--space-4: 1rem</code></td>
+                <td>Design system maintainers (rarely)</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2: Semantic</strong></td>
+                <td>Intent-driven roles mapped per theme (light, dark, high contrast).</td>
+                <td><code>--surface-elevated</code>, <code>--text-muted</code>, <code>--border-focus</code></td>
+                <td>Brand/theme updates without touching components</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3: Component</strong></td>
+                <td>Scoped escape hatches for dense enterprise surfaces (tables, dialogs).</td>
+                <td><code>--btn-radius</code>, <code>--table-row-height</code></td>
+                <td>Product teams customizing density safely</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="component-apis">2. Component API Design That Survives 5 Years</h2>
+        <p>Over 14+ years architecting large enterprise platforms (including regulated healthcare and clinical-trial SaaS), the single biggest cause of UI rewrites is prop explosion—components with 40 boolean flags that nobody dares refactor.</p>
+        <ul>
+          <li><strong>Prefer composition over boolean props:</strong> Expose composable slots/subcomponents (<code>Dialog.Trigger</code>, <code>Dialog.Content</code>, <code>Dialog.Footer</code>) rather than <code>showFooterWithSecondaryCancelButton</code>.</li>
+          <li><strong>Treat every interactive state as first-class:</strong> Design and test <code>default</code>, <code>hover</code>, <code>focus-visible</code>, <code>active</code>, <code>disabled</code>, <code>loading</code>, <code>empty</code>, and <code>error</code> states inside Storybook before feature teams integrate the component.</li>
+          <li><strong>Preserve type documentation in manifests:</strong> Keep strict TypeScript discriminated unions and JSDoc annotations intact through build and documentation pipelines (a reliability area I have contributed upstream fixes to in <a href="https://github.com/storybookjs/storybook/pull/36857" target="_blank" rel="noopener noreferrer">storybookjs/storybook #36857</a> and <a href="https://github.com/storybookjs/storybook/pull/36754" target="_blank" rel="noopener noreferrer">#36754</a>).</li>
+        </ul>
+
+        <h2 id="ux-performance">3. Core Web Vitals &amp; AST-Detected UI Performance Pitfalls</h2>
+        <p>Perceived UI/UX quality collapses the moment an interface janks on tap or shifts mid-read. Target Google’s <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">Core Web Vitals</a> p75 thresholds: <strong>LCP &le; 2.5s</strong>, <strong>INP &le; 200ms</strong>, and <strong>CLS &le; 0.1</strong>. In <a href="https://smg99.github.io/frontend-performance-lab/">Frontend Performance Lab</a>, static AST traversal flags the highest-frequency UI regressions before code ever merges:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>UI/UX Anti-Pattern</th>
+                <th>Vital Degraded</th>
+                <th>Engineering Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Forced Synchronous Layout</strong> (reading <code>offsetHeight</code> immediately after mutating styles in a loop)</td>
+                <td>INP (main-thread stutter)</td>
+                <td>Batch DOM reads before writes, or move animations to GPU-composited <code>transform</code> / <code>opacity</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Unvirtualized Lists &amp; Tables</strong> (&gt;100 complex DOM rows)</td>
+                <td>INP &amp; memory spikes</td>
+                <td>Window visible rows via virtualization and apply <code>content-visibility: auto</code> for offscreen blocks.</td>
+              </tr>
+              <tr>
+                <td><strong>Missing Intrinsic Image Dimensions</strong></td>
+                <td>CLS (layout jump)</td>
+                <td>Always declare explicit <code>width</code>, <code>height</code>, or CSS <code>aspect-ratio</code> and reserve skeleton heights.</td>
+              </tr>
+              <tr>
+                <td><strong>Client-Only Render Shells</strong> for content pages</td>
+                <td>LCP &amp; AI/Search crawlability</td>
+                <td>Serve semantic SSR/static HTML on first byte; hydrate only interactive islands.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="accessibility">4. WCAG 2.2 AA Accessibility Baseline</h2>
+        <p>Accessibility is a structural UX requirement, not a post-launch audit patch. Every component shipped in a design system should verify these five invariants automatically:</p>
+        <ol>
+          <li><strong>Native HTML first:</strong> Use <code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;dialog&gt;</code>, and semantic landmarks (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>) before reaching for ARIA roles.</li>
+          <li><strong>Keyboard-complete interaction:</strong> Every interactive control is reachable via <code>Tab</code>, clearly outlined with <code>:focus-visible</code>, and restores focus cleanly when modals or drawers close.</li>
+          <li><strong>Contrast ratios:</strong> Minimum 4.5:1 for normal text and 3:1 for large text/UI boundaries across both dark and light themes.</li>
+          <li><strong>Motion respect:</strong> Wrap transitions and micro-animations in <code>@media (prefers-reduced-motion: reduce)</code> fallbacks.</li>
+          <li><strong>Accessible form feedback:</strong> Tie errors with <code>aria-describedby</code> and <code>aria-invalid</code>, and ensure form resets behave predictably (see my upstream <a href="https://github.com/reactjs/react.dev/pull/8576" target="_blank" rel="noopener noreferrer">react.dev #8576</a> contribution on <code>requestFormReset</code>).</li>
+        </ol>
+
+        <h2 id="faq">5. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>What is the difference between visual UI/UX design and UI/UX Design Engineering?</summary>
+            <p>Visual UI/UX design focuses on research, wireframes, and visual mocks. UI/UX Design Engineering bridges design and architecture in production code—owning tokens, responsive layout behavior, WCAG accessibility, Storybook testing, and Core Web Vitals performance.</p>
+          </details>
+          <details>
+            <summary>Can one design token architecture serve React, Angular, and Vue apps simultaneously?</summary>
+            <p>Yes. Exporting Figma Variables to platform-agnostic CSS custom properties lets React, Angular, and Vue products share identical spacing, color, typography, and theme contracts while using idiomatic framework component wrappers.</p>
+          </details>
+          <details>
+            <summary>How does frontend performance affect AI search and Google visibility?</summary>
+            <p>Clean semantic HTML, fast LCP/INP, and accessible DOM trees serve both human users and automated crawlers. Pages hidden behind heavy client-only JavaScript lose both Google Core Web Vitals signals and AI agent parseability.</p>
+          </details>
+        </div>
+
+        <aside class="author-box">
+          <h3>About the Author — Sumit G</h3>
+          <p>Sumit G is a Frontend &amp; AI Systems Architect and UI/UX Design Engineer based in Bhavnagar, Gujarat, India (14+ years experience across React, Angular, Vue, and TypeScript), with merged open-source contributions to <a href="https://github.com/microsoft/TypeScript/pull/64743" target="_blank" rel="noopener noreferrer">TypeScript</a>, <a href="https://github.com/reactjs/react.dev/pull/8576" target="_blank" rel="noopener noreferrer">React Docs</a>, and <a href="https://github.com/storybookjs/storybook/pull/36754" target="_blank" rel="noopener noreferrer">Storybook</a>.</p>
+          <div class="author-links">
+            <a href="/">Engineering Profile</a>
+            <a href="https://smg99.github.io/frontend-performance-lab/" target="_blank" rel="noopener noreferrer">Frontend Performance Lab ↗</a>
+            <a href="/claude-certified-architect-guide.html">CCA-F Guide →</a>
+            <a href="/bhavnagar-engineering-notes.html">Bhavnagar Engineering Notes →</a>
+          </div>
+        </aside>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Sumit G · Bhavnagar, Gujarat, India</span>
+      <span><a href="/">Home</a> · <a href="/insights.html">All Guides</a> · <a href="/llms.txt">llms.txt</a> · <a href="/privacy.html">Privacy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

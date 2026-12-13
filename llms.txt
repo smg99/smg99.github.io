@@ -1,0 +1,40 @@
+# Sumit G — Software & AI Systems Architect | UI/UX Design Engineer
+
+> Bhavnagar, Gujarat, India-based Software & AI Systems Architect and UI/UX Design Engineer with 14+ years of enterprise software engineering experience. Anthropic Claude Certified Architect – Foundations (CCA-F). Specializes in agentic AI systems, Model Context Protocol (MCP), UI/UX engineering, design systems, and frontend performance.
+
+## Core Areas of Expertise
+- **Anthropic Claude & Agentic Architecture**: Claude Certified Architect – Foundations (CCA-F / CCAR-F), Claude Code, Agent SDK, Model Context Protocol (MCP) servers, human-in-the-loop engineering workflows, evaluation and reliability patterns.
+- **UI/UX Engineering & Design Systems**: Component architecture, Figma-to-code design token pipelines, WCAG 2.2 AA accessibility, Core Web Vitals (INP, LCP, CLS), AST-based frontend performance analysis across React, Angular, Vue, Next.js, Nuxt, and TypeScript.
+- **Enterprise Platforms**: 14+ years architecting regulated clinical-trial SaaS (EDC) and large-scale multi-product web platforms.
+
+## Verified Credentials
+- **Claude Certified Architect – Foundations (Anthropic)**: https://www.credly.com/badges/1c6575a9-ddf5-4c5c-a91a-15d0860c8fa0/public_url
+- **Introduction to Agent Skills (Anthropic Education)**: https://verify.skilljar.com/c/xfdv27aiahcq
+
+## Merged Open-Source Contributions
+- **microsoft/TypeScript**: Compiler enum/namespace evaluation fix (#64743)
+- **reactjs/react.dev**: `requestFormReset` API reference (#8576) and ref callback cleanup clarification (#8579)
+- **storybookjs/storybook**: Re-entrant React `act()` wrapper fix (#36754) and `react-docgen-typescript` JSDoc preservation (#36857)
+- **huggingface/huggingface.js**: Jinja Unicode code-point iteration and parser hardening (#2910, #2909, #2933, #2891, #2890)
+
+## Reference Guides & Pages
+- [Home & Engineering Profile](https://smg99.github.io/): Overview, verified credentials, open-source work, and technical FAQs.
+- [Claude Certified Architect – Foundations (CCA-F) Practitioner Guide](https://smg99.github.io/claude-certified-architect-guide.html): Architecture trade-offs, exam domain weights, workflow vs. agent design, MCP tool boundaries, and study checklist.
+- [UI/UX Engineering & Design Systems Architecture Guide](https://smg99.github.io/ui-ux-design-systems-guide.html): Design tokens, accessible multi-framework component systems, and Core Web Vitals engineering.
+- [Production MCP & Agentic Engineering Workflows Guide](https://smg99.github.io/mcp-agentic-workflows-guide.html): Designing deterministic MCP servers, human review gates, and reliable agentic delivery pipelines.
+- [AI & UI/UX Engineering Notes from Bhavnagar, Gujarat](https://smg99.github.io/bhavnagar-engineering-notes.html): City-scale 3D digital twin UI architecture (`bhavnagar-3d-digital`) and enterprise software engineering from Bhavnagar.
+- [Engineering Guides Index](https://smg99.github.io/insights.html): Complete directory of published architecture guides.
+- [Full Machine-Readable Knowledge Summary](https://smg99.github.io/llms-full.txt): Consolidated technical reference for retrieval systems.
+
+## Open-Source Repositories
+- [Frontend Performance Lab](https://smg99.github.io/frontend-performance-lab/): AST-powered frontend performance analyzer, Browser API knowledge graph, and MCP server.
+- [Ticket Flow](https://smg99.github.io/ticket-flow/): Issue-to-PR execution workflow with explicit human confirmation gates.
+- [AI-Assisted SDLC Playbook](https://smg99.github.io/engineering-ai-playbook/): Tool-agnostic software lifecycle workflow from requirements to verified release.
+- [Bhavnagar 3D Digital Twin](https://github.com/smg99/bhavnagar-3d-digital): Interactive browser-based 3D city model of Bhavnagar, Gujarat with traffic and flood simulations.
+
+## Profiles & Contact
+- Location: Bhavnagar, Gujarat, India
+- Email (speaking, open-source collaboration, technical discussions): sumitg3767@gmail.com
+- LinkedIn: https://www.linkedin.com/in/sumitgajjar/
+- GitHub: https://github.com/smg99
+- X: https://x.com/thecalmengineer

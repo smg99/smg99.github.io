@@ -1,24 +1,18 @@
-# SMG99 Portfolio
+# Sumit G — Engineering Profile & Architecture Guides
 
-Personal portfolio for **Sumit G**, focused on real client websites, digital products, AI-native projects, and selected engineering work.
+Personal engineering site for **Sumit G** (`smg99`), a Bhavnagar, Gujarat–based Software & AI Systems Architect and UI/UX Design Engineer (Anthropic Claude Certified Architect – Foundations).
 
-## What you'll find
+## Published Guides & Sections
 
-- Client website design and development
-- Hospitality and business websites
-- AI-native products and agents
-- Developer tools and engineering experiments
-- Selected open-source and public projects
-
-## Live site
-
-https://smg99.github.io/
+- **Canonical site:** https://smg99.github.io/
+- **Claude Certified Architect – Foundations (CCA-F) Practitioner Guide:** https://smg99.github.io/claude-certified-architect-guide.html
+- **UI/UX Engineering & Design Systems Architecture Guide:** https://smg99.github.io/ui-ux-design-systems-guide.html
+- **Production MCP & Agentic Workflows Guide:** https://smg99.github.io/mcp-agentic-workflows-guide.html
+- **AI & UI/UX Engineering Notes from Bhavnagar, Gujarat:** https://smg99.github.io/bhavnagar-engineering-notes.html
+- **Machine-readable summaries:** `llms.txt` and `llms-full.txt`
 
 ## Contact
 
-- WhatsApp: +91 88667 68696
 - GitHub: https://github.com/smg99
-
-## Note
-
-The portfolio distinguishes real client work from personal experiments. Personal/fun projects are not presented as client work.
+- LinkedIn: https://www.linkedin.com/in/sumitgajjar/
+- Email: sumitg3767@gmail.com

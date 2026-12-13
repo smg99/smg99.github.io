@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0849SPC1DB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0849SPC1DB');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Certified Architect – Foundations (CCA-F / CCAR-F) Practitioner Guide | Sumit G</title>
+  <meta name="description" content="Practical architecture study guide for Anthropic's Claude Certified Architect – Foundations (CCA-F / CCAR-F) exam: domain weights, workflow vs. agent trade-offs, MCP tool design, hooks, and reliability patterns from a certified architect in Bhavnagar, Gujarat.">
+  <meta name="author" content="Sumit G">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://smg99.github.io/claude-certified-architect-guide.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Certified Architect – Foundations (CCA-F / CCAR-F) Practitioner Guide">
+  <meta property="og:description" content="Architecture decision matrices, MCP tool design rules, workflow vs. agent trade-offs, and study roadmap for Anthropic's CCA-F certification.">
+  <meta property="og:url" content="https://smg99.github.io/claude-certified-architect-guide.html">
+  <meta property="og:site_name" content="Sumit G — Software, AI &amp; UI/UX Architecture">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:modified_time" content="2026-12-13">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/guide.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://smg99.github.io/claude-certified-architect-guide.html#article",
+        "headline": "Claude Certified Architect – Foundations (CCA-F / CCAR-F) Practitioner Guide",
+        "description": "A practitioner-grade architectural reference for Anthropic's Claude Certified Architect – Foundations exam covering agentic orchestration, MCP tool design, Claude Code, structured outputs, and production reliability.",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://smg99.github.io/#person",
+          "name": "Sumit G",
+          "url": "https://smg99.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://smg99.github.io/#person",
+          "name": "Sumit G"
+        },
+        "mainEntityOfPage": "https://smg99.github.io/claude-certified-architect-guide.html",
+        "about": [
+          "Anthropic Claude",
+          "Claude Certified Architect - Foundations",
+          "CCA-F",
+          "CCAR-F",
+          "Model Context Protocol (MCP)",
+          "Agentic AI Architecture"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smg99.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smg99.github.io/insights.html" },
+          { "@type": "ListItem", "position": 3, "name": "Claude Certified Architect (CCA-F) Guide", "item": "https://smg99.github.io/claude-certified-architect-guide.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does Anthropic's Claude Certified Architect – Foundations (CCA-F) exam actually test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CCA-F tests production architectural judgment rather than API syntax memorization. Candidates answer 60 scenario-based questions in 120 minutes across 4 of 6 published scenarios, with a scaled passing score of 720/1000. Core decisions include workflow versus autonomous agent routing, deterministic hooks versus prompts, MCP tool boundaries, context management, and structured output reliability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the CCA-F exam registered and proctored from India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Claude Certified Architect – Foundations exam is administered independently by Anthropic via Pearson VUE (online proctored or test center) with an official exam fee of $125 USD plus applicable taxes. Access and registration currently flow through Anthropic's certification and partner academy portals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should an architect choose a deterministic workflow over an autonomous Claude agent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose a deterministic workflow when execution steps are known in advance, latency and cost must remain predictable, or compliance requires strict auditability. Reserve autonomous agents for open-ended tasks where the next step depends on intermediate tool results, and always bound loops with explicit turn caps, narrow tool scopes, and human confirmation gates for irreversible actions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do deterministic lifecycle hooks outperform prompt instructions for safety and policy checks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prompt instructions are probabilistic and can degrade under long contexts or complex tool chains. Lifecycle hooks execute deterministic code before or after tool calls to enforce non-negotiable invariants—such as blocking protected branch pushes, preventing secret commits, or requiring passing tests—with 100% consistency."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">Sumit G<span>.</span></a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/claude-certified-architect-guide.html" aria-current="page">CCA-F Guide</a>
+        <a href="/ui-ux-design-systems-guide.html">UI/UX Systems</a>
+        <a href="/mcp-agentic-workflows-guide.html">MCP &amp; Agents</a>
+        <a href="/bhavnagar-engineering-notes.html">Bhavnagar Notes</a>
+      </nav>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/insights.html">Guides</a><span>/</span>
+      <span>Claude Certified Architect (CCA-F)</span>
+    </nav>
+
+    <main>
+      <article>
+        <div class="meta-row">
+          <span class="pill accent">Anthropic CCA-F Practitioner Guide</span>
+          <span class="pill">Last updated: December 13, 2026</span>
+          <span>By <a href="/">Sumit G</a> · Bhavnagar, Gujarat, India</span>
+        </div>
+
+        <h1>Claude Certified Architect – Foundations (CCA-F / CCAR-F) Practitioner Guide</h1>
+        <p class="lead">A production-first architecture breakdown of Anthropic’s Claude Certified Architect – Foundations credential: the exact engineering trade-offs tested across Claude Code, the Agent SDK, the Messages API, and Model Context Protocol (MCP).</p>
+
+        <div class="tldr">
+          <div class="tldr-label">Direct Summary</div>
+          <p><strong>Anthropic’s Claude Certified Architect – Foundations (CCA-F)</strong> is a 120-minute, 60-question scenario-based proctored exam (passing score: <strong>720/1000</strong> via Pearson VUE) that evaluates production architectural judgment—not trivia. Passing requires mastering five areas: <strong>agentic orchestration</strong>, <strong>MCP &amp; tool design</strong>, <strong>Claude Code configuration &amp; hooks</strong>, <strong>structured outputs &amp; context engineering</strong>, and <strong>evaluation &amp; reliability guardrails</strong>.</p>
+        </div>
+
+        <nav class="toc" aria-label="Table of contents">
+          <strong>On this page</strong>
+          <ol>
+            <li><a href="#exam-format">Exam Format, Blueprint &amp; Logistics (India &amp; Global)</a></li>
+            <li><a href="#decision-matrix">The 6 Architectural Trade-Offs Tested Most Heavily</a></li>
+            <li><a href="#mcp-design">Tool Design &amp; Model Context Protocol (MCP) Principles</a></li>
+            <li><a href="#claude-code">Claude Code, CLAUDE.md Hierarchies &amp; Lifecycle Hooks</a></li>
+            <li><a href="#study-plan">4-Week Practitioner Preparation Plan</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="exam-format">1. Exam Format, Blueprint &amp; Logistics (India &amp; Global)</h2>
+        <p>The CCA-F exam draws 4 of 6 published real-world production scenarios and asks 60 multiple-choice architecture questions in 120 minutes. Every question frames a concrete operational bottleneck—runaway token cost, unreliable tool routing, context drift, or unsafe autonomous edits—and asks for the highest-leverage architectural change.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exam Dimension</th>
+                <th>Verified Detail (v1.0 Blueprint)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Official Credential</strong></td><td>Claude Certified Architect – Foundations (CCA-F / CCAR-F) by Anthropic</td></tr>
+              <tr><td><strong>Format &amp; Length</strong></td><td>60 scenario-based questions (4 of 6 official scenarios) · 120 minutes</td></tr>
+              <tr><td><strong>Passing Score</strong></td><td>720 / 1000 (scaled score)</td></tr>
+              <tr><td><strong>Delivery &amp; Cost</strong></td><td>Proctored via Pearson VUE (online or test center) · $125 USD + local taxes</td></tr>
+              <tr><td><strong>Core Stack Covered</strong></td><td>Claude Messages &amp; Batch APIs, Claude Agent SDK, Claude Code, Model Context Protocol (MCP)</td></tr>
+              <tr><td><strong>Highest-Weight Domain</strong></td><td>Agentic Architecture &amp; Orchestration (~27% of exam weight)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="decision-matrix">2. The 6 Architectural Trade-Offs Tested Most Heavily</h2>
+        <p>Most candidates fail CCA-F because they default to "add another agent" or "strengthen the system prompt" when the right engineering choice is a deterministic boundary. Memorizing the decision matrix below covers the majority of scenario questions.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Decision Axis</th>
+                <th>Option A (Use When)</th>
+                <th>Option B (Use When)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Deterministic Workflow vs. Autonomous Agent</strong></td>
+                <td><strong>Workflow:</strong> Fixed steps, predictable SLA/cost, regulated audit trail, or repeatable transformations (routing, chaining, parallelization).</td>
+                <td><strong>Agent:</strong> Open-ended diagnosis where next action depends on dynamic tool output—always bounded by turn limits and explicit exit checks.</td>
+              </tr>
+              <tr>
+                <td><strong>Lifecycle Hooks vs. Prompt Rules</strong></td>
+                <td><strong>Hooks:</strong> Non-negotiable invariants (blocking `main` pushes, secret detection, mandatory test execution, path allowlists).</td>
+                <td><strong>Prompts:</strong> Soft style guidance, prioritization heuristics, domain tone, and reasoning instructions.</td>
+              </tr>
+              <tr>
+                <td><strong>Plan Mode vs. Direct Execution</strong></td>
+                <td><strong>Plan Mode:</strong> Multi-file refactors, architectural migrations, unfamiliar repositories, or irreversible schema edits.</td>
+                <td><strong>Direct Execution:</strong> Well-scoped single-file bug fixes with fast local unit test verification.</td>
+              </tr>
+              <tr>
+                <td><strong>Batch API vs. Real-Time API</strong></td>
+                <td><strong>Batch API:</strong> Offline eval suites, bulk document classification, nightly codebase audits (up to 50% lower token cost).</td>
+                <td><strong>Real-Time Messages API:</strong> Interactive chat, streaming UX, or latency-sensitive user workflows.</td>
+              </tr>
+              <tr>
+                <td><strong>Subagent Isolation vs. Single Context</strong></td>
+                <td><strong>Coordinator + Subagents:</strong> Heavy search/read tasks that would pollute the main thread’s context window; return only concise summaries.</td>
+                <td><strong>Single Context:</strong> Tightly coupled iterative editing where full cross-file conversational state is required.</td>
+              </tr>
+              <tr>
+                <td><strong>Structured Output (Tool/JSON Schema) vs. Free Text</strong></td>
+                <td><strong>Strict Schema:</strong> Downstream code parses the response, routes state machines, or writes to databases.</td>
+                <td><strong>Free Text:</strong> Human-facing explanations, design reviews, or prose synthesis.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="mcp-design">3. Tool Design &amp; Model Context Protocol (MCP) Principles</h2>
+        <p>In production Claude systems, poor tool design causes more failures than model capability limits. An LLM chooses tools based solely on tool names, parameter schemas, and descriptions—so ambiguous or overloaded tools directly increase hallucinated calls and token burn.</p>
+        <ul>
+          <li><strong>Design task-shaped tools, not raw REST mirrors:</strong> Combine multi-step low-level endpoints into one high-signal domain operation with clear preconditions.</li>
+          <li><strong>Return actionable structured errors:</strong> Include machine-readable error codes (`NOT_FOUND`, `VALIDATION_ERROR`, `RETRYABLE`) plus concrete recovery hints so the agent corrects itself without spinning.</li>
+          <li><strong>Constrain tool surface per agent:</strong> Exposing 50+ tools degrades selection accuracy and inflates every prompt’s input tokens; scope each subagent to the 5–12 tools its role requires.</li>
+          <li><strong>Filter and paginate large payloads at the server:</strong> Never dump megabytes of raw logs or database rows into context—return summaries, counts, and targeted slices.</li>
+        </ul>
+
+        <h2 id="claude-code">4. Claude Code, CLAUDE.md Hierarchies &amp; Lifecycle Hooks</h2>
+        <p>Production teams standardize agent behavior across repositories using layered `CLAUDE.md` files, path-scoped rules, and deterministic shell hooks. Keep root instructions short and invariant-focused, pushing domain-specific conventions into directory-level instruction files so context stays clean.</p>
+        <ul>
+          <li><strong>Root `CLAUDE.md`:</strong> Architecture map, exact build/test commands, repository boundaries, and non-negotiable safety rules.</li>
+          <li><strong>Directory / Scoped Rules:</strong> Loaded only when editing matching paths (e.g., API migrations, UI component libraries, CI scripts).</li>
+          <li><strong>Human Approval Gates:</strong> Keep commits, pull requests, external notifications, and production deploys gated behind explicit human confirmation—the exact pattern implemented in my open-source <a href="https://smg99.github.io/ticket-flow/">Ticket Flow</a> workflow.</li>
+        </ul>
+
+        <h2 id="study-plan">5. 4-Week Practitioner Preparation Plan</h2>
+        <p>Instead of memorizing isolated multiple-choice dumps, build small working artifacts that force you to experience each failure mode firsthand.</p>
+        <ol>
+          <li><strong>Week 1 — Foundations &amp; Workflow Patterns:</strong> Read Anthropic’s <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building Effective Agents</a> guide end-to-end. Implement prompt chaining, routing, and evaluator-optimizer loops using strict JSON schemas.</li>
+          <li><strong>Week 2 — MCP Server &amp; Tool Boundaries:</strong> Build a real stdio MCP server with typed inputs, pagination, and structured error envelopes (see <a href="https://smg99.github.io/frontend-performance-lab/">Frontend Performance Lab</a> for a TypeScript/Node.js reference architecture).</li>
+          <li><strong>Week 3 — Claude Code, Hooks &amp; Multi-Agent Orchestration:</strong> Configure project-level `CLAUDE.md`, pre-tool/post-tool deterministic hooks, plan-then-execute workflows, and coordinator-subagent context isolation.</li>
+          <li><strong>Week 4 — Production Reliability, Evals &amp; Cost Engineering:</strong> Practice prompt caching, Batch API trade-offs, escalation criteria (when an agent must stop and ask a human), and timed 120-minute scenario analysis.</li>
+        </ol>
+
+        <h2 id="faq">6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>What does Anthropic's Claude Certified Architect – Foundations (CCA-F) exam actually test?</summary>
+            <p>CCA-F tests production architectural judgment across 60 scenario-based questions in 120 minutes (passing score 720/1000). It focuses on workflow vs. agent routing, MCP tool boundaries, Claude Code configuration, lifecycle hooks, context management, structured outputs, and reliability guardrails.</p>
+          </details>
+          <details>
+            <summary>How is the CCA-F exam taken from India (including Gujarat / Bhavnagar)?</summary>
+            <p>Anthropic administers the exam via Pearson VUE with online proctoring (accessible from anywhere in India with a stable connection and quiet desk) or approved test centers. The official exam fee is $125 USD plus applicable taxes.</p>
+          </details>
+          <details>
+            <summary>Do you need Python specifically to pass CCA-F?</summary>
+            <p>No. While Anthropic’s SDK examples appear in both Python and TypeScript, CCA-F evaluates system design, API trade-offs, tool schemas, and orchestration architecture—not language-specific syntax trivia. TypeScript/Node.js architects are equally well prepared.</p>
+          </details>
+          <details>
+            <summary>How does CCA-F relate to real-world enterprise software architecture?</summary>
+            <p>Every exam pattern maps directly to production engineering pain points: preventing runaway context growth, enforcing deterministic security/quality checks with hooks, isolating read-heavy subagents, and designing human approval gates around commits and deployments.</p>
+          </details>
+        </div>
+
+        <aside class="author-box">
+          <h3>About the Author — Sumit G</h3>
+          <p>Sumit G is a Bhavnagar, Gujarat–based Software &amp; AI Systems Architect and UI/UX Design Engineer with 14+ years of enterprise software engineering experience. He holds Anthropic’s <a href="https://www.credly.com/badges/1c6575a9-ddf5-4c5c-a91a-15d0860c8fa0/public_url" target="_blank" rel="noopener noreferrer">Claude Certified Architect – Foundations</a> certification and maintains open-source developer tools including <a href="https://smg99.github.io/frontend-performance-lab/">Frontend Performance Lab</a> and <a href="https://smg99.github.io/ticket-flow/">Ticket Flow</a>.</p>
+          <div class="author-links">
+            <a href="/">Engineering Profile</a>
+            <a href="https://www.linkedin.com/in/sumitgajjar/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/smg99" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="/mcp-agentic-workflows-guide.html">Next: MCP &amp; Agentic Workflows →</a>
+          </div>
+        </aside>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Sumit G · Bhavnagar, Gujarat, India</span>
+      <span><a href="/">Home</a> · <a href="/insights.html">All Guides</a> · <a href="/llms.txt">llms.txt</a> · <a href="/privacy.html">Privacy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

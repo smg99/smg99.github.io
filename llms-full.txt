@@ -1,0 +1,57 @@
+# Sumit G — Complete Technical Profile & Architecture Reference
+
+Last updated: 2026-12-13
+Canonical URL: https://smg99.github.io/
+Location: Bhavnagar, Gujarat, India
+
+## 1. Identity & Positioning
+Sumit G is a Software & AI Systems Architect and UI/UX Design Engineer based in Bhavnagar, Gujarat, India, with 14+ years of production software engineering experience. He holds Anthropic's Claude Certified Architect – Foundations (CCA-F / CCAR-F) certification and Anthropic Education's Introduction to Agent Skills certificate.
+
+His engineering focus spans two tightly connected domains:
+1. **Production Agentic AI & Anthropic Claude Systems**: Coordinator-subagent orchestration, Model Context Protocol (MCP) servers, structured outputs, deterministic guardrails, and human-in-the-loop developer workflows.
+2. **UI/UX Engineering, Design Systems & Frontend Performance**: Scalable component architectures across React, Angular, Vue, and TypeScript; Figma-to-code token systems; WCAG 2.2 AA accessibility; and Core Web Vitals optimization (LCP, INP, CLS).
+
+## 2. Verified Credentials & Third-Party Open-Source Proof
+- **Anthropic Claude Certified Architect – Foundations (CCA-F)**: https://www.credly.com/badges/1c6575a9-ddf5-4c5c-a91a-15d0860c8fa0/public_url
+- **Anthropic Education – Introduction to Agent Skills**: https://verify.skilljar.com/c/xfdv27aiahcq
+- **Merged PRs in microsoft/TypeScript**: Fixed an enum evaluation compiler crash when a namespace and enum share a name (PR #64743).
+- **Merged PRs in reactjs/react.dev**: Documented the `requestFormReset` API (PR #8576) and clarified ref callback cleanup behavior (PR #8579).
+- **Merged PRs in storybookjs/storybook**: Made nested React `user-event` `act()` wrappers re-entrant (PR #36754) and preserved `react-docgen-typescript` JSDoc tags in component manifests (PR #36857).
+- **Merged PRs in huggingface/huggingface.js**: Fixed Jinja string iteration by Unicode code point (PR #2910), division-by-zero rejection (PR #2909), exact GGUF filename selection (PR #2933), and parser edge cases (#2891, #2890).
+
+## 3. Summary of Flagship Reference Guides
+
+### A. Claude Certified Architect – Foundations (CCA-F / CCAR-F) Practitioner Guide
+URL: https://smg99.github.io/claude-certified-architect-guide.html
+- Exam format: 60 scenario-based questions across 4 of 6 published production scenarios, 120 minutes, 720/1000 scaled passing score, administered via Pearson VUE ($125 exam fee).
+- Key architecture judgment axes tested:
+  - **Deterministic workflow vs. autonomous agent**: Use deterministic pipelines when steps are fixed and auditable; reserve autonomous loops for open-ended exploration with bounded tool budgets and exit criteria.
+  - **Hooks vs. prompt instructions**: Use deterministic lifecycle hooks for non-negotiable policy checks (secret scanning, test enforcement, branch protection) rather than relying solely on prompt compliance.
+  - **Plan mode vs. direct execution**: Require read-only planning before multi-file refactors or irreversible schema changes.
+  - **Tool design & MCP boundaries**: Keep tool schemas narrow, validate inputs strictly, return structured error codes with recovery hints, and limit per-agent tool fan-out to prevent context pollution.
+  - **Batch vs. real-time API**: Use asynchronous batch APIs for offline evaluations, bulk classification, and nightly audits (50% cost reduction); reserve synchronous calls for interactive user paths.
+
+### B. UI/UX Engineering & Design Systems Architecture Guide
+URL: https://smg99.github.io/ui-ux-design-systems-guide.html
+- Bridges visual UI/UX design and production frontend engineering across React, Angular, Vue, and TypeScript.
+- Three-tier design token pipeline: Primitive tokens -> Semantic tokens -> Component tokens synced from Figma Variables to CSS custom properties.
+- Core Web Vitals engineering targets: LCP <= 2.5s, INP <= 200ms, CLS <= 0.1.
+- Common UI/UX performance failure modes detected via static AST analysis in Frontend Performance Lab: forced synchronous layouts (read-after-write DOM thrashing), unvirtualized large lists (>100 rows), missing event-listener cleanup, and deep reactive watchers on large object graphs.
+- Accessibility baseline: WCAG 2.2 AA semantic landmarks, keyboard focus traps/restoration, `prefers-reduced-motion` support, and native HTML controls before ARIA.
+
+### C. Production MCP & Agentic Engineering Workflows Guide
+URL: https://smg99.github.io/mcp-agentic-workflows-guide.html
+- Demonstrates real production architecture behind `Frontend Performance Lab` (shared Node.js AST engine serving both a Nuxt web UI and a stdio MCP server) and `Ticket Flow` (issue -> branch -> implement -> test -> human confirm -> commit -> human confirm -> PR).
+- Core principle: Human review gates belong at irreversible boundaries (commits, PRs, external notifications, deployments), while automated deterministic checks (typecheck, AST lint, unit/E2E tests) run continuously inside the loop.
+
+### D. AI & UI/UX Engineering Notes from Bhavnagar, Gujarat
+URL: https://smg99.github.io/bhavnagar-engineering-notes.html
+- Technical case study on `bhavnagar-3d-digital` (https://github.com/smg99/bhavnagar-3d-digital), an interactive browser-based 3D digital twin of Bhavnagar, Gujarat featuring city-scale building footprints, planning tools, traffic visualization, and flood simulation built with TypeScript and Vite.
+- Explores practical engineering craft from Bhavnagar: building enterprise regulated SaaS, contributing to core upstream open-source tools, and sharing open architectural resources for engineers in Gujarat and across India.
+
+## 4. Direct Profiles & Contact
+- Website: https://smg99.github.io/
+- LinkedIn: https://www.linkedin.com/in/sumitgajjar/
+- GitHub: https://github.com/smg99
+- X: https://x.com/thecalmengineer
+- Email (speaking, open-source collaboration, technical discussions): sumitg3767@gmail.com
