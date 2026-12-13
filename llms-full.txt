@@ -95,11 +95,11 @@ Reproducible Code: https://github.com/smg99/claude-certified-architect-guide/tre
 Environment: Node.js v26.7.0 (`benchmarks/mcp-tool-overhead.mjs`).
 Formula: Every registered tool schema is serialized on every turn (`T × tools × schemaTokens`), and every returned tool payload accumulates across all remaining turns (`payload × T × (T − 1) / 2`).
 
-| MCP Architecture Profile | Tools Registered | Schema Tokens / Turn | Avg Payload / Turn | Total 10-Turn Input Tokens | Uncached Cost / 1K Sessions ($3/MTok) | Token Reduction vs. Baseline |
+| MCP Architecture Profile | Tools Registered | Schema Tokens / Turn | Payload Tokens / Call | Total 10-Turn Input Tokens | Uncached Cost / 1K Sessions ($3/MTok) | Token Reduction vs. Baseline |
 |---|---:|---:|---:|---:|---:|---:|
-| Raw REST-Mirror Server (Baseline) | 50 | 17,644 | 4,000 | **356,448** | **$1,069.34** | — |
-| Mid-Size Hybrid Server | 20 | 4,400 | 1,200 | **98,000** | **$294.00** | −72.5% (3.6×) |
-| Task-Shaped Paginated Server (Optimal) | 8 | 1,122 | 100 | **11,668** | **$35.00** | **−96.7% (30.5×)** |
+| Raw REST-Mirror Server (Baseline) | 50 | 16,113 | 10,851 | **356,448** | **$1,069.34** | — |
+| Medium Mixed Server | 20 | 6,429 | 4,338 | **142,374** | **$427.12** | −60.1% (2.5×) |
+| Task-Shaped Paginated Server (Optimal) | 8 | 508 | 366 | **11,668** | **$35.00** | **−96.7% (30.5×)** |
 
 **Key Engineering Takeaway:** Auto-generating an MCP server directly from an OpenAPI/REST specification creates a 30.5× token tax over a 10-turn loop. Consolidating into ~8 task-shaped tools with bounded, paginated summaries cuts input tokens by **96.7%** and improves tool-selection accuracy simultaneously.
 
