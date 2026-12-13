@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0849SPC1DB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0849SPC1DB');
+  </script>
+  <script src="/assets/theme.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Certified Architect (CCA-F) Interactive Practice Diagnostic — Sumit G</title>
+  <meta name="description" content="Free 15-question scenario-based interactive practice quiz for the Anthropic Claude Certified Architect – Foundations (CCA-F / CCAR-F) exam across all 5 domains, with instant scoring and architectural explanations.">
+  <meta name="author" content="Sumit G">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://smg99.github.io/cca-f-practice-quiz.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Sumit G — Engineering Guides" href="/feed.xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smg99.github.io/cca-f-practice-quiz.html">
+  <meta property="og:title" content="Claude Certified Architect (CCA-F) Interactive Practice Diagnostic">
+  <meta property="og:description" content="Test your readiness across all 5 Anthropic CCA-F architecture domains with 15 scenario questions, domain scoring bars, and detailed engineering rationales.">
+  <meta property="og:image" content="https://smg99.github.io/assets/og/og-quiz.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@thecalmengineer">
+  <meta name="twitter:title" content="Claude Certified Architect (CCA-F) Interactive Practice Diagnostic">
+  <meta name="twitter:description" content="15 scenario-based practice questions across all 5 Anthropic CCA-F exam domains with instant domain readiness scoring.">
+  <meta name="twitter:image" content="https://smg99.github.io/assets/og/og-quiz.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/guide.css">
+  <style>
+    .tool-bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+    .filter-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:999px;font:600 13px/1 'DM Sans',sans-serif;cursor:pointer;transition:.15s}
+    .filter-btn:hover,.filter-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--text);background:var(--panel2)}
+    .score-panel{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:22px 24px;margin:0 0 28px}
+    .score-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}
+    .score-num{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;letter-spacing:-.04em;color:var(--text)}
+    .score-meta{font-size:14px;color:var(--muted)}
+    .progress-track{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+    .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
+    .domain-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+    .d-card{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px 14px}
+    .d-name{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+    .d-val{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--text)}
+    .d-mini{height:5px;background:var(--bg);border-radius:999px;margin-top:8px;overflow:hidden}
+    .d-mini>span{display:block;height:100%;background:var(--ok);width:0%;transition:width .25s}
+    .q-list{display:grid;gap:20px}
+    .q-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:24px}
+    .q-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px}
+    .q-tag{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+    .q-num{font-size:12.5px;color:var(--muted);font-weight:600}
+    .q-prompt{font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.35;color:var(--text);margin:0 0 16px;font-weight:600}
+    .opt-list{display:grid;gap:10px}
+    .opt-btn{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:13px 16px;border-radius:12px;font:500 14.5px/1.45 'DM Sans',sans-serif;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:.15s}
+    .opt-btn:hover:not(:disabled){border-color:var(--accent)}
+    .opt-btn:disabled{cursor:default}
+    .opt-key{flex:0 0 auto;width:24px;height:24px;border-radius:999px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 'Space Grotesk',sans-serif;color:var(--muted)}
+    .opt-btn.correct{border-color:var(--ok);background:rgba(52,211,153,.12)}
+    .opt-btn.correct .opt-key{border-color:var(--ok);color:var(--ok)}
+    .opt-btn.wrong{border-color:#f87171;background:rgba(248,113,113,.12)}
+    .opt-btn.wrong .opt-key{border-color:#f87171;color:#f87171}
+    .rationale{margin-top:16px;padding:15px 18px;border-radius:12px;border-left:3px solid var(--accent2);background:var(--panel2);font-size:14.5px;color:var(--muted);display:none}
+    .rationale.show{display:block}
+    .rationale strong{color:var(--text)}
+    .action-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .btn-sm{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 15px;border-radius:999px;font:600 13.5px/1 'DM Sans',sans-serif;cursor:pointer}
+    .btn-sm.primary{background:var(--accent);border-color:var(--accent);color:#09090b}
+    .btn-sm:hover{border-color:var(--accent)}
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://smg99.github.io/cca-f-practice-quiz.html#app",
+        "name": "Claude Certified Architect (CCA-F) Interactive Practice Diagnostic",
+        "url": "https://smg99.github.io/cca-f-practice-quiz.html",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "description": "Free 15-question scenario-based interactive practice diagnostic covering all 5 Anthropic Claude Certified Architect – Foundations (CCA-F) domains.",
+        "author": { "@id": "https://smg99.github.io/#person" },
+        "image": "https://smg99.github.io/assets/og/og-quiz.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://smg99.github.io/#person",
+        "name": "Sumit G",
+        "url": "https://smg99.github.io/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smg99.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "CCA-F Study Guide", "item": "https://smg99.github.io/claude-certified-architect-guide.html" },
+          { "@type": "ListItem", "position": 3, "name": "Interactive Practice Diagnostic", "item": "https://smg99.github.io/cca-f-practice-quiz.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">Sumit G<span>.</span></a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/claude-certified-architect-guide.html">CCA-F Guide</a>
+        <a href="/cca-f-practice-quiz.html" aria-current="page">CCA-F Quiz</a>
+        <a href="/mcp-token-calculator.html">MCP Calc</a>
+        <a href="/mcp-token-and-ui-benchmarks.html">Benchmarks</a>
+      </nav>
+    </header>
+
+    <main>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/claude-certified-architect-guide.html">CCA-F Guide</a> <span>/</span> <span>Practice Diagnostic</span>
+      </nav>
+
+      <article>
+        <div class="meta-row">
+          <span class="pill accent">Interactive Tool · 15 Scenario Questions</span>
+          <span class="pill">All 5 Anthropic CCA-F Domains</span>
+          <span>Authored by <a href="/">Sumit G</a> (Anthropic CCA-F)</span>
+        </div>
+
+        <h1>Claude Certified Architect (CCA-F) Practice Diagnostic</h1>
+        <p class="lead">Test your architectural judgment across all five <strong>Claude Certified Architect – Foundations (CCA-F / CCAR-F)</strong> domains. Every question models a real production tradeoff—not trivia—and scores your readiness domain by domain in your browser.</p>
+
+        <section class="score-panel" aria-live="polite">
+          <div class="score-top">
+            <div>
+              <div class="score-num"><span id="score-correct">0</span> / <span id="score-answered">0</span> <span style="font-size:16px;color:var(--muted);font-weight:500">(<span id="score-pct">0%</span>)</span></div>
+              <div class="score-meta" id="readiness-verdict">Answer questions below to calculate your domain-by-domain CCA-F readiness.</div>
+            </div>
+            <div class="action-row" style="margin-top:0">
+              <button class="btn-sm primary" type="button" id="btn-copy-score">Copy Score Summary</button>
+              <button class="btn-sm" type="button" id="btn-reset">Reset Quiz</button>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="domain-bars" id="domain-bars"></div>
+        </section>
+
+        <div class="tool-bar" role="group" aria-label="Filter questions by domain" id="filter-bar"></div>
+
+        <section class="q-list" id="q-list" aria-label="Practice questions"></section>
+
+        <aside class="author-box">
+          <h3>Continue Your CCA-F Preparation</h3>
+          <p>Use this diagnostic alongside the <a href="/claude-certified-architect-guide.html">Complete CCA-F Study Guide</a>, the <a href="/mcp-token-calculator.html">Interactive MCP Context &amp; Cost Calculator</a>, and the open-source <a href="https://github.com/smg99/claude-certified-architect-guide" target="_blank" rel="noopener noreferrer">claude-certified-architect-guide repository</a>.</p>
+          <div class="author-links">
+            <a href="/claude-certified-architect-guide.html">Read CCA-F Guide →</a>
+            <a href="/mcp-token-calculator.html">Open MCP Calculator →</a>
+            <a href="/mcp-token-and-ui-benchmarks.html">View 2026 Benchmarks →</a>
+            <a href="https://www.credly.com/badges/1c6575a9-ddf5-4c5c-a91a-15d0860c8fa0/public_url" target="_blank" rel="noopener noreferrer">Verify Credly Badge ↗</a>
+          </div>
+        </aside>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Sumit G · Bhavnagar, Gujarat, India</span>
+      <span><a href="/">Home</a> · <a href="/insights.html">All Guides</a> · <a href="/feed.xml">Atom Feed</a> · <a href="/llms.txt">llms.txt</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    var DOMAINS = [
+      { id: 'd1', short: 'D1 · Agentic Arch', name: 'Domain 1: Agentic Architecture & Orchestration' },
+      { id: 'd2', short: 'D2 · MCP & Tools', name: 'Domain 2: Tool Design & MCP Integration' },
+      { id: 'd3', short: 'D3 · Claude Code', name: 'Domain 3: Claude Code & Context Hygiene' },
+      { id: 'd4', short: 'D4 · Prompts & JSON', name: 'Domain 4: Prompt Engineering & Structured Output' },
+      { id: 'd5', short: 'D5 · Reliability', name: 'Domain 5: Context Management, Reliability & Evals' }
+    ];
+
+    var QUESTIONS = [
+      {
+        id: 'q1', domain: 'd1',
+        prompt: 'A customer support workflow must classify an incoming ticket, fetch the order record, and issue a refund only if the order is under $50 and within 14 days. What orchestration architecture is most reliable?',
+        options: [
+          'A single autonomous ReAct agent with unrestricted write access to the payment API and a system prompt asking it to check the $50 limit.',
+          'Deterministic application code enforcing the $50 / 14-day policy gate, calling Claude only for structured classification and response drafting.',
+          'Three peer-to-peer multi-agent loops that vote on whether to issue the refund.',
+          'Fine-tuning a small model to memorize the refund policy table.'
+        ],
+        answer: 1,
+        why: 'Never delegate hard financial or authorization invariants to probabilistic prompt instructions. Keep deterministic policy rules in code and invoke Claude only where language judgment is required.'
+      },
+      {
+        id: 'q2', domain: 'd1',
+        prompt: 'When should a multi-agent orchestrator-worker pattern be chosen over a single-agent loop?',
+        options: [
+          'Always, because adding more agents improves accuracy on every task.',
+          'When sub-tasks can execute in parallel with isolated context windows (e.g., auditing 5 independent repositories) and return concise summaries to a coordinator.',
+          'Whenever the user prompt exceeds 500 tokens.',
+          'To avoid writing tool schemas.'
+        ],
+        answer: 1,
+        why: 'Multi-agent architectures pay real latency and token overhead. They earn their keep when sub-agents isolate noisy intermediate search/read trajectories and run in parallel before returning compact findings.'
+      },
+      {
+        id: 'q3', domain: 'd1',
+        prompt: 'An autonomous coding agent keeps retrying a failing deployment step in an infinite loop, burning budget. Which architectural guardrail prevents this at the system boundary?',
+        options: [
+          'Ask the model politely in the system prompt not to retry more than three times.',
+          'Enforce a hard host-side step/token budget, bounded retry count, and explicit human approval gate before side-effectful actions.',
+          'Increase temperature so the model tries different deployments.',
+          'Remove error messages from tool outputs so the model moves on.'
+        ],
+        answer: 1,
+        why: 'Loop termination, token budgets, and side-effect approvals must be enforced deterministically in the host harness—not left to model compliance.'
+      },
+      {
+        id: 'q4', domain: 'd2',
+        prompt: 'Your team auto-generated an MCP server exposing 50 raw REST endpoints, causing high latency, wrong tool picks, and 350K+ input tokens over 10 turns. What is the highest-impact fix?',
+        options: [
+          'Keep all 50 endpoints but shorten parameter names to single letters like a, b, c.',
+          'Consolidate into 6–10 task-shaped tools with unambiguous descriptions, bounded/paginated payloads, and strict input validation.',
+          'Switch from JSON Schema to free-form text arguments.',
+          'Disable tool descriptions entirely.'
+        ],
+        answer: 1,
+        why: 'Every registered tool definition is re-sent on every turn, and raw REST mirrors dump bloated payloads into history. Consolidating into task-shaped tools with paginated summaries routinely cuts 10-turn input tokens by 90%+ while improving selection accuracy.'
+      },
+      {
+        id: 'q5', domain: 'd2',
+        prompt: 'A tool call fails because the user provided a customer email that does not exist. How should the MCP tool return this error to Claude?',
+        options: [
+          'Throw an uncaught HTTP 500 stack trace with internal SQL details.',
+          'Return a structured, non-sensitive error payload (e.g., isError: true, error_code: "CUSTOMER_NOT_FOUND", recovery_hint: "Search by order_id or verify spelling").',
+          'Return an empty string with HTTP 200 so the loop stays calm.',
+          'Silently fabricate a placeholder customer record.'
+        ],
+        answer: 1,
+        why: 'Actionable, structured error payloads let the model recover cleanly without hallucinating or leaking internal stack traces.'
+      },
+      {
+        id: 'q6', domain: 'd2',
+        prompt: 'Two MCP tools—search_docs and query_knowledge—have overlapping descriptions and nearly identical parameters. What failure mode does this create?',
+        options: [
+          'Faster parallel execution.',
+          'Tool selection ambiguity, redundant calls, and inconsistent behavior across runs.',
+          'Lower prompt token usage.',
+          'Automatic prompt caching.'
+        ],
+        answer: 1,
+        why: 'Overlapping tool boundaries confuse model routing. Each tool should have a distinct purpose, clear "when to use / when not to use" boundary, and minimal overlap.'
+      },
+      {
+        id: 'q7', domain: 'd3',
+        prompt: 'Where should team-wide repository conventions, build commands, and safety constraints live for Claude Code workflows?',
+        options: [
+          'Repeated manually in every chat message by each developer.',
+          'In a concise, version-controlled CLAUDE.md at the repository root (with directory-scoped files for sub-packages where needed).',
+          'Inside a 40-page PDF attached to every session.',
+          'Inside git commit messages only.'
+        ],
+        answer: 1,
+        why: 'Concise, version-controlled CLAUDE.md files load deterministic repo context automatically without bloating every prompt with irrelevant prose.'
+      },
+      {
+        id: 'q8', domain: 'd3',
+        prompt: 'During a long Claude Code debugging session, context fills up with unrelated test logs and failed explorations from an earlier task. What is the best practice before starting a new feature?',
+        options: [
+          'Continue in the same thread indefinitely so Claude remembers everything.',
+          'Start a fresh session (or run targeted compaction) with only the specific files and spec required for the new task.',
+          'Paste the entire repository into the prompt.',
+          'Disable all tests to shorten logs.'
+        ],
+        answer: 1,
+        why: 'Stale logs and abandoned trajectories degrade attention ("context rot") and inflate per-turn cost. Resetting or compacting between distinct tasks keeps precision high.'
+      },
+      {
+        id: 'q9', domain: 'd3',
+        prompt: 'A team wants to guarantee that secrets are never staged and formatting always runs before a commit in an agent-assisted coding workflow. Which mechanism enforces this deterministically?',
+        options: [
+          'A polite sentence at the bottom of CLAUDE.md.',
+          'Deterministic hooks / pre-commit scripts and CI checks that block non-compliant commands regardless of model output.',
+          'Asking the model to self-certify that no secrets exist.',
+          'Relying on higher model temperature.'
+        ],
+        answer: 1,
+        why: 'Prompt rules are advisory; hooks and shell scripts provide hard, deterministic enforcement at tool execution time.'
+      },
+      {
+        id: 'q10', domain: 'd4',
+        prompt: 'Your backend ingests Claude output into a PostgreSQL table and occasionally crashes on markdown fences or extra prose around JSON. What is the strongest architectural fix?',
+        options: [
+          'Add "PLEASE ONLY OUTPUT JSON NO MARKDOWN!!!" in all caps.',
+          'Enforce structured output via strict tool-use / JSON Schema constrained decoding and validate the parsed object with a runtime schema validator (e.g., Zod/Pydantic).',
+          'Use regex to strip backticks and hope every field exists.',
+          'Ask Claude twice and compare strings.'
+        ],
+        answer: 1,
+        why: 'Schema-constrained output paired with host-side validation eliminates formatting drift and catches semantic edge cases before they reach persistence.'
+      },
+      {
+        id: 'q11', domain: 'd4',
+        prompt: 'When does adding 3–5 concrete few-shot examples outperform adding three paragraphs of abstract prose instructions?',
+        options: [
+          'Never—prose is always shorter and clearer.',
+          'When enforcing nuanced tone, edge-case classification boundaries, or exact output formatting where ambiguous rules are easily misinterpreted.',
+          'Only when using models without system prompts.',
+          'Only for arithmetic problems.'
+        ],
+        answer: 1,
+        why: 'Well-chosen few-shot examples (especially tricky boundary cases) disambiguate classification and formatting rules far more reliably than verbose prose.'
+      },
+      {
+        id: 'q12', domain: 'd4',
+        prompt: 'Why should untrusted user documents (emails, web pages, uploaded PDFs) be wrapped in explicit XML delimiters and separated from system instructions?',
+        options: [
+          'Because XML compresses tokens by 50%.',
+          'To create clear structural boundaries between instructions and data, reducing prompt injection risk and improving parsing accuracy.',
+          'Because Claude cannot read plain text without XML tags.',
+          'To bypass context window limits.'
+        ],
+        answer: 1,
+        why: 'Explicit structural delimiters (such as <document>...</document>) clearly separate trusted instructions from untrusted data, strengthening defense-in-depth against prompt injection.'
+      },
+      {
+        id: 'q13', domain: 'd5',
+        prompt: 'To maximize prompt cache hit rates across multi-turn agent sessions, how should you order your prompt components?',
+        options: [
+          'Put the dynamic timestamp and user query first, followed by tool schemas and static system instructions at the end.',
+          'Place stable, shared content first (tool definitions, system prompt, static docs) with cache breakpoints, and append volatile per-turn messages last.',
+          'Randomize tool order on every turn.',
+          'Disable tool schemas after turn 1.'
+        ],
+        answer: 1,
+        why: 'Prompt caching relies on exact prefix matching. Placing volatile values (like timestamps or request IDs) before static instructions invalidates the entire cache on every turn.'
+      },
+      {
+        id: 'q14', domain: 'd5',
+        prompt: 'Your team is upgrading a prompt and MCP tool schema used in production. What evaluation strategy best prevents silent regressions?',
+        options: [
+          'Manually test 2 happy-path prompts in chat and ship to production.',
+          'Run an automated golden eval suite covering happy paths, adversarial edge cases, tool-selection accuracy, and latency/token budgets using code graders first and LLM-as-judge only for subjective criteria.',
+          'Wait for customer support tickets after release.',
+          'Only measure average response length.'
+        ],
+        answer: 1,
+        why: 'Deterministic code-based graders (schema validity, exact tool calls, policy invariants) combined with targeted rubric grading over a versioned golden dataset catch regressions before production.'
+      },
+      {
+        id: 'q15', domain: 'd5',
+        prompt: 'An agent processes 10,000 non-urgent compliance documents overnight where 24-hour turnaround is acceptable. Which API pattern optimizes cost most effectively?',
+        options: [
+          'Synchronous sequential requests with no caching.',
+          'The Message Batches API paired with prompt caching on the shared compliance rubric.',
+          'Spawning 10,000 concurrent interactive chat sessions.',
+          'Re-sending the full rubric only on every other document.'
+        ],
+        answer: 1,
+        why: 'Asynchronous batch processing reduces per-token cost dramatically for offline workloads, and pairing it with cached shared instructions avoids paying full input cost repeatedly.'
+      }
+    ];
+
+    var state = { filter: 'all', answers: {} };
+    var LETTERS = ['A', 'B', 'C', 'D'];
+
+    function renderFilters() {
+      var bar = document.getElementById('filter-bar');
+      var html = '<button class="filter-btn" type="button" data-filter="all" aria-pressed="' + (state.filter === 'all') + '">All 15 Questions</button>';
+      DOMAINS.forEach(function (d) {
+        html += '<button class="filter-btn" type="button" data-filter="' + d.id + '" aria-pressed="' + (state.filter === d.id) + '">' + d.short + '</button>';
+      });
+      bar.innerHTML = html;
+      bar.querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.filter = btn.getAttribute('data-filter');
+          renderFilters();
+          renderQuestions();
+        });
+      });
+    }
+
+    function renderScore() {
+      var answered = Object.keys(state.answers).length;
+      var correct = 0;
+      QUESTIONS.forEach(function (q) {
+        if (state.answers[q.id] === q.answer) correct++;
+      });
+      var pct = answered ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById('score-correct').textContent = String(correct);
+      document.getElementById('score-answered').textContent = String(answered);
+      document.getElementById('score-pct').textContent = pct + '%';
+      document.getElementById('progress-fill').style.width = Math.round((answered / QUESTIONS.length) * 100) + '%';
+
+      var verdict = 'Answer questions below to calculate your domain-by-domain CCA-F readiness.';
+      if (answered > 0 && answered < QUESTIONS.length) {
+        verdict = answered + ' of ' + QUESTIONS.length + ' answered — keep going for a full 5-domain readiness verdict.';
+      } else if (answered === QUESTIONS.length) {
+        if (pct >= 85) verdict = 'Exam-ready architecture signal (' + pct + '%). Strong command across all 5 CCA-F domains.';
+        else if (pct >= 70) verdict = 'Solid foundation (' + pct + '%). Review any domain below 100% in the CCA-F Study Guide.';
+        else verdict = 'Focus areas identified (' + pct + '%). Revisit the weak domains below before scheduling CCA-F.';
+      }
+      document.getElementById('readiness-verdict').textContent = verdict;
+
+      var barsHtml = '';
+      DOMAINS.forEach(function (d) {
+        var qs = QUESTIONS.filter(function (q) { return q.domain === d.id; });
+        var dAns = 0, dCor = 0;
+        qs.forEach(function (q) {
+          if (state.answers[q.id] !== undefined) {
+            dAns++;
+            if (state.answers[q.id] === q.answer) dCor++;
+          }
+        });
+        var dPct = dAns ? Math.round((dCor / qs.length) * 100) : 0;
+        barsHtml += '<div class="d-card"><div class="d-name">' + d.short + '</div><div class="d-val">' + dCor + '/' + qs.length + '</div><div class="d-mini"><span style="width:' + dPct + '%"></span></div></div>';
+      });
+      document.getElementById('domain-bars').innerHTML = barsHtml;
+    }
+
+    function renderQuestions() {
+      var list = document.getElementById('q-list');
+      var filtered = state.filter === 'all' ? QUESTIONS : QUESTIONS.filter(function (q) { return q.domain === state.filter; });
+      var html = '';
+      filtered.forEach(function (q, idx) {
+        var dObj = DOMAINS.filter(function (d) { return d.id === q.domain; })[0];
+        var chosen = state.answers[q.id];
+        var isAnswered = chosen !== undefined;
+        html += '<div class="q-card" data-qid="' + q.id + '">';
+        html += '<div class="q-head"><span class="q-tag">' + dObj.name + '</span><span class="q-num">Question ' + (QUESTIONS.indexOf(q) + 1) + ' of ' + QUESTIONS.length + '</span></div>';
+        html += '<p class="q-prompt">' + q.prompt + '</p>';
+        html += '<div class="opt-list">';
+        q.options.forEach(function (opt, oi) {
+          var cls = 'opt-btn';
+          if (isAnswered) {
+            if (oi === q.answer) cls += ' correct';
+            else if (oi === chosen) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-opt="' + oi + '"' + (isAnswered ? ' disabled' : '') + '><span class="opt-key">' + LETTERS[oi] + '</span><span>' + opt + '</span></button>';
+        });
+        html += '</div>';
+        html += '<div class="rationale' + (isAnswered ? ' show' : '') + '"><strong>Architectural Rationale:</strong> ' + q.why + '</div>';
+        html += '</div>';
+      });
+      list.innerHTML = html;
+      list.querySelectorAll('.opt-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var qid = btn.closest('.q-card').getAttribute('data-qid');
+          var oi = Number(btn.getAttribute('data-opt'));
+          if (state.answers[qid] !== undefined) return;
+          state.answers[qid] = oi;
+          renderScore();
+          renderQuestions();
+        });
+      });
+    }
+
+    document.getElementById('btn-reset').addEventListener('click', function () {
+      state.answers = {};
+      renderScore();
+      renderQuestions();
+    });
+
+    document.getElementById('btn-copy-score').addEventListener('click', function () {
+      var answered = Object.keys(state.answers).length;
+      var correct = 0;
+      QUESTIONS.forEach(function (q) { if (state.answers[q.id] === q.answer) correct++; });
+      var text = 'CCA-F Interactive Practice Diagnostic Score: ' + correct + '/' + (answered || QUESTIONS.length) + ' — https://smg99.github.io/cca-f-practice-quiz.html';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var b = document.getElementById('btn-copy-score');
+          b.textContent = 'Copied!';
+          setTimeout(function () { b.textContent = 'Copy Score Summary'; }, 1600);
+        });
+      }
+    });
+
+    renderFilters();
+    renderScore();
+    renderQuestions();
+  })();
+  </script>
+</body>
+</html>

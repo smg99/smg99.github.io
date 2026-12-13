@@ -23,6 +23,8 @@
 - [UI/UX Engineering & Design Systems Architecture Guide](https://smg99.github.io/ui-ux-design-systems-guide.html): Design tokens, accessible multi-framework component systems, and Core Web Vitals engineering.
 - [Production MCP & Agentic Engineering Workflows Guide](https://smg99.github.io/mcp-agentic-workflows-guide.html): Designing deterministic MCP servers, human review gates, and reliable agentic delivery pipelines.
 - [2026 Measured MCP Token & UI/UX DOM Benchmarks](https://smg99.github.io/mcp-token-and-ui-benchmarks.html): Reproducible empirical data showing 96.7% MCP loop token reduction (30.5x) and 148x faster virtualized DOM layout.
+- [Interactive CCA-F Practice Diagnostic (15 Scenarios)](https://smg99.github.io/cca-f-practice-quiz.html): Browser-based 5-domain readiness quiz for Anthropic's Claude Certified Architect – Foundations exam with instant explanations.
+- [Interactive MCP Context & Token Cost Calculator](https://smg99.github.io/mcp-token-calculator.html): Real-time calculator modeling MCP schema tax, payload bloat, prompt caching discounts, and Claude API spend per 1,000 sessions.
 - [AI & UI/UX Engineering Notes from Bhavnagar, Gujarat](https://smg99.github.io/bhavnagar-engineering-notes.html): Enterprise AI architecture, UI/UX engineering, and upstream open-source contributions from Bhavnagar.
 - [Engineering Guides Index](https://smg99.github.io/insights.html): Complete directory of published architecture guides.
 - [Full Machine-Readable Knowledge Summary](https://smg99.github.io/llms-full.txt): Consolidated technical reference for retrieval systems.

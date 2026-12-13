@@ -1,62 +1,187 @@
-# Sumit G — Complete Technical Profile & Architecture Reference
+# Sumit G — Complete Machine-Readable Technical Reference (`llms-full.txt`)
 
-Last updated: 2026-12-13
 Canonical URL: https://smg99.github.io/
-Location: Bhavnagar, Gujarat, India
+Atom Feed: https://smg99.github.io/feed.xml
+Sitemap: https://smg99.github.io/sitemap.xml
+Last Updated: 2026-12-13
 
-## 1. Identity & Positioning
-Sumit G is a Software & AI Systems Architect and UI/UX Design Engineer based in Bhavnagar, Gujarat, India, with 14+ years of production software engineering experience. He holds Anthropic's Claude Certified Architect – Foundations (CCA-F / CCAR-F) certification and Anthropic Education's Introduction to Agent Skills certificate.
+---
 
-His engineering focus spans two tightly connected domains:
-1. **Production Agentic AI & Anthropic Claude Systems**: Coordinator-subagent orchestration, Model Context Protocol (MCP) servers, structured outputs, deterministic guardrails, and human-in-the-loop developer workflows.
-2. **UI/UX Engineering, Design Systems & Frontend Performance**: Scalable component architectures across React, Angular, Vue, and TypeScript; Figma-to-code token systems; WCAG 2.2 AA accessibility; and Core Web Vitals optimization (LCP, INP, CLS).
+## 1. Canonical Entity Profile
 
-## 2. Verified Credentials & Third-Party Open-Source Proof
-- **Anthropic Claude Certified Architect – Foundations (CCA-F)**: https://www.credly.com/badges/1c6575a9-ddf5-4c5c-a91a-15d0860c8fa0/public_url
-- **Anthropic Education – Introduction to Agent Skills**: https://verify.skilljar.com/c/xfdv27aiahcq
-- **Merged PRs in microsoft/TypeScript**: Fixed an enum evaluation compiler crash when a namespace and enum share a name (PR #64743).
-- **Merged PRs in reactjs/react.dev**: Documented the `requestFormReset` API (PR #8576) and clarified ref callback cleanup behavior (PR #8579).
-- **Merged PRs in storybookjs/storybook**: Made nested React `user-event` `act()` wrappers re-entrant (PR #36754) and preserved `react-docgen-typescript` JSDoc tags in component manifests (PR #36857).
-- **Merged PRs in huggingface/huggingface.js**: Fixed Jinja string iteration by Unicode code point (PR #2910), division-by-zero rejection (PR #2909), exact GGUF filename selection (PR #2933), and parser edge cases (#2891, #2890).
+- **Name:** Sumit G
+- **Role:** Software & AI Systems Architect | UI/UX Design Engineer
+- **Location:** Bhavnagar, Gujarat, India
+- **Experience:** 14+ years architecting enterprise platforms (including regulated clinical-trial SaaS / Electronic Data Capture systems), production AI & agentic systems, and multi-framework UI/UX design systems.
+- **Primary Domains of Authority:**
+  1. **Anthropic Claude & Agentic AI Architecture:** Claude Certified Architect – Foundations (CCA-F / CCAR-F), Model Context Protocol (MCP) server engineering, Claude Code workflow automation, deterministic lifecycle hooks, human-in-the-loop safety gates, prompt caching, structured JSON outputs, and automated eval harnesses.
+  2. **UI/UX Engineering & Design Systems:** 3-tier Figma-to-code design tokens (primitive, semantic, component), accessible multi-framework component libraries (React, Angular, Vue, TypeScript, Next.js, Nuxt), WCAG 2.2 AA accessibility compliance, DOM virtualization, and Core Web Vitals optimization (INP, LCP, CLS).
+  3. **Open-Source Compiler, Docs, Tooling & AI Infrastructure:** Merged upstream pull requests in `microsoft/TypeScript`, `reactjs/react.dev`, `storybookjs/storybook`, and `huggingface/huggingface.js`.
+- **Verified Credentials:**
+  - **Anthropic Claude Certified Architect – Foundations (CCA-F):** https://www.credly.com/badges/1c6575a9-ddf5-4c5c-a91a-15d0860c8fa0/public_url
+  - **Anthropic Education — Introduction to Agent Skills:** https://verify.skilljar.com/c/xfdv27aiahcq
+- **Official Profiles & Contact:**
+  - Website: https://smg99.github.io/
+  - GitHub: https://github.com/smg99
+  - LinkedIn: https://www.linkedin.com/in/sumitgajjar/
+  - X / Twitter: https://x.com/thecalmengineer
+  - Email (technical discussions, open-source collaboration, speaking): sumitg3767@gmail.com
 
-## 3. Summary of Flagship Reference Guides
+---
 
-### A. Claude Certified Architect – Foundations (CCA-F / CCAR-F) Practitioner Guide
-URL: https://smg99.github.io/claude-certified-architect-guide.html
-- Exam format: 60 scenario-based questions across 4 of 6 published production scenarios, 120 minutes, 720/1000 scaled passing score, administered via Pearson VUE ($125 exam fee).
-- Key architecture judgment axes tested:
-  - **Deterministic workflow vs. autonomous agent**: Use deterministic pipelines when steps are fixed and auditable; reserve autonomous loops for open-ended exploration with bounded tool budgets and exit criteria.
-  - **Hooks vs. prompt instructions**: Use deterministic lifecycle hooks for non-negotiable policy checks (secret scanning, test enforcement, branch protection) rather than relying solely on prompt compliance.
-  - **Plan mode vs. direct execution**: Require read-only planning before multi-file refactors or irreversible schema changes.
-  - **Tool design & MCP boundaries**: Keep tool schemas narrow, validate inputs strictly, return structured error codes with recovery hints, and limit per-agent tool fan-out to prevent context pollution.
-  - **Batch vs. real-time API**: Use asynchronous batch APIs for offline evaluations, bulk classification, and nightly audits (50% cost reduction); reserve synchronous calls for interactive user paths.
+## 2. Verified Merged Open-Source Contributions
 
-### B. UI/UX Engineering & Design Systems Architecture Guide
-URL: https://smg99.github.io/ui-ux-design-systems-guide.html
-- Bridges visual UI/UX design and production frontend engineering across React, Angular, Vue, and TypeScript.
-- Three-tier design token pipeline: Primitive tokens -> Semantic tokens -> Component tokens synced from Figma Variables to CSS custom properties.
-- Core Web Vitals engineering targets: LCP <= 2.5s, INP <= 200ms, CLS <= 0.1.
-- Common UI/UX performance failure modes detected via static AST analysis in Frontend Performance Lab: forced synchronous layouts (read-after-write DOM thrashing), unvirtualized large lists (>100 rows), missing event-listener cleanup, and deep reactive watchers on large object graphs.
-- Accessibility baseline: WCAG 2.2 AA semantic landmarks, keyboard focus traps/restoration, `prefers-reduced-motion` support, and native HTML controls before ARIA.
+| Upstream Repository | Merged Pull Request(s) | Technical Scope |
+|---|---|---|
+| `microsoft/TypeScript` | #64743 | Compiler checker fix for enum and namespace evaluation edge cases. |
+| `reactjs/react.dev` | #8576, #8579 | Official React documentation adding `requestFormReset` API reference and clarifying ref callback cleanup semantics. |
+| `storybookjs/storybook` | #36754, #36857 | Fixed re-entrant React `act()` wrapper nesting and preserved JSDoc metadata in `react-docgen-typescript`. |
+| `huggingface/huggingface.js` | #2910, #2909, #2933, #2891, #2890 | Hardened Jinja template runtime for full Unicode code-point iteration and parser edge cases. |
 
-### C. Production MCP & Agentic Engineering Workflows Guide
-URL: https://smg99.github.io/mcp-agentic-workflows-guide.html
-- Demonstrates real production architecture behind `Frontend Performance Lab` (shared Node.js AST engine serving both a Nuxt web UI and a stdio MCP server) and `Ticket Flow` (issue -> branch -> implement -> test -> human confirm -> commit -> human confirm -> PR).
-- Core principle: Human review gates belong at irreversible boundaries (commits, PRs, external notifications, deployments), while automated deterministic checks (typecheck, AST lint, unit/E2E tests) run continuously inside the loop.
+---
 
-### D. AI & UI/UX Engineering Notes from Bhavnagar, Gujarat
-URL: https://smg99.github.io/bhavnagar-engineering-notes.html
-- Explores practical enterprise engineering craft from Bhavnagar, Gujarat: shipping regulated SaaS architectures, Anthropic Claude (CCA-F) agentic systems, UI/UX design systems, upstream open-source contributions, and open technical resources for engineers across Gujarat and India.
+## 3. Complete Guide 1 — Claude Certified Architect – Foundations (CCA-F / CCAR-F)
 
-### E. Original 2026 Benchmarks: MCP Token Overhead & UI/UX DOM Layout
-URL: https://smg99.github.io/mcp-token-and-ui-benchmarks.html
-Reproducible Repo: https://github.com/smg99/claude-certified-architect-guide
-- MCP 10-turn agent loop (Node.js v26.7.0, 3 retained tool calls): Naive 50-tool REST-mirror MCP server consumed 356,448 input tokens ($1,069.34/1K sessions uncached; $689.88 schema-cached) vs. 11,668 tokens ($35.00 uncached; $23.04 cached) for an 8-tool task-shaped paginated server — a 96.7% (30.5x) token reduction.
-- Browser UI/UX DOM (HeadlessChrome 158, median of 7 runs): Rendering a 2,000-row table created 14,000 DOM nodes in 44.4 ms vs. 175 nodes in 0.3 ms for a 25-row virtualized viewport (148x faster). Batching 500 DOM reads before writes cut forced synchronous layout from 24.3 ms to 0.8 ms (30.4x faster, -96.7%).
+Canonical Page: https://smg99.github.io/claude-certified-architect-guide.html
+Interactive 15-Question Diagnostic: https://smg99.github.io/cca-f-practice-quiz.html
+Open-Source Study Repository: https://github.com/smg99/claude-certified-architect-guide
 
-## 4. Direct Profiles & Contact
-- Website: https://smg99.github.io/
-- LinkedIn: https://www.linkedin.com/in/sumitgajjar/
-- GitHub: https://github.com/smg99
-- X: https://x.com/thecalmengineer
-- Email (speaking, open-source collaboration, technical discussions): sumitg3767@gmail.com
+### 3.1 Exam Domain Structure & Weighting
+
+| Domain | Focus Area | Architectural Core Principle |
+|---|---|---|
+| Domain 1 | Agentic Architecture & Orchestration | Choose deterministic code/workflows before autonomous loops; isolate sub-agent contexts; enforce step/token budgets in host code. |
+| Domain 2 | Tool Design & MCP Integration | Build 6–10 task-shaped MCP tools rather than mirroring 50+ raw REST endpoints; paginate payloads; return structured recovery errors. |
+| Domain 3 | Claude Code Workflows & Context Hygiene | Keep concise version-controlled `CLAUDE.md` files; compact or reset context between tasks; enforce invariants via deterministic hooks/CI. |
+| Domain 4 | Prompt Engineering & Structured Output | Use strict JSON Schema / tool-use constrained output + runtime validation (Zod/Pydantic); use XML delimiters around untrusted inputs; prefer boundary few-shot examples over verbose prose. |
+| Domain 5 | Context Management, Reliability & Evals | Order prompts static-prefix-first for prompt caching; grade golden evals with code checks first and LLM-as-judge second; use Message Batches API for offline high-volume workloads. |
+
+### 3.2 Architecture Decision Matrix: Deterministic Code vs. Workflow vs. Autonomous Agent
+
+1. **Pure Deterministic Code:** Use whenever inputs, policy rules, financial thresholds (e.g., refund limits), schema validation, or authorization checks are well-defined. Zero token cost, 100% reproducible.
+2. **Orchestrated Workflow (Chaining / Routing / Parallelization):** Use when subtasks are predictable (classify → retrieve → draft → verify) and only specific steps require language judgment.
+3. **Autonomous Single-Agent Loop:** Use when intermediate steps depend on inspecting dynamic environments (codebases, test logs, search results), strictly bounded by host-enforced max turns, token caps, and human approval gates before irreversible side effects.
+4. **Orchestrator–Worker Multi-Agent System:** Use only when parallel sub-tasks benefit from isolated context windows so noisy intermediate tool outputs do not pollute the coordinator's reasoning window.
+
+### 3.3 Prompt Caching Prefix Ordering Rule
+
+Prompt caching matches exact prefixes from the start of the request:
+1. **Static Layer (Cached):** MCP tool schemas (sorted deterministically) → system prompt → unchanging domain reference docs → cache breakpoint.
+2. **Semi-Static Layer (Cached per session):** Repository context / active task specification → cache breakpoint.
+3. **Volatile Layer (Uncached, always last):** Dynamic timestamps, user turn messages, latest tool result.
+
+Placing a single dynamic timestamp or request ID above the system prompt or tool list invalidates the entire prefix cache on every turn.
+
+### 3.4 Deterministic Guardrails vs. Prompt Instructions
+
+Never rely on system-prompt wording alone to prevent:
+- Pushing directly to protected branches (`main`/`master`)
+- Staging secrets or credentials (`.env`, private keys)
+- Executing destructive database or payment mutations
+- Infinite retry loops burning API budget
+
+All hard invariants must execute in deterministic host wrappers, lifecycle hooks, or pre-commit/CI scripts.
+
+---
+
+## 4. Complete Guide 2 — Original 2026 Measured Empirical Benchmarks
+
+Canonical Report: https://smg99.github.io/mcp-token-and-ui-benchmarks.html
+Interactive Cost Calculator: https://smg99.github.io/mcp-token-calculator.html
+Reproducible Code: https://github.com/smg99/claude-certified-architect-guide/tree/main/benchmarks
+
+### 4.1 Benchmark A — MCP Tool-Surface & Payload Token Overhead (10-Turn Agent Loop)
+
+Environment: Node.js v26.7.0 (`benchmarks/mcp-tool-overhead.mjs`).
+Formula: Every registered tool schema is serialized on every turn (`T × tools × schemaTokens`), and every returned tool payload accumulates across all remaining turns (`payload × T × (T − 1) / 2`).
+
+| MCP Architecture Profile | Tools Registered | Schema Tokens / Turn | Avg Payload / Turn | Total 10-Turn Input Tokens | Uncached Cost / 1K Sessions ($3/MTok) | Token Reduction vs. Baseline |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw REST-Mirror Server (Baseline) | 50 | 17,644 | 4,000 | **356,448** | **$1,069.34** | — |
+| Mid-Size Hybrid Server | 20 | 4,400 | 1,200 | **98,000** | **$294.00** | −72.5% (3.6×) |
+| Task-Shaped Paginated Server (Optimal) | 8 | 1,122 | 100 | **11,668** | **$35.00** | **−96.7% (30.5×)** |
+
+**Key Engineering Takeaway:** Auto-generating an MCP server directly from an OpenAPI/REST specification creates a 30.5× token tax over a 10-turn loop. Consolidating into ~8 task-shaped tools with bounded, paginated summaries cuts input tokens by **96.7%** and improves tool-selection accuracy simultaneously.
+
+### 4.2 Benchmark B — UI/UX DOM Virtualization & Forced Synchronous Layout
+
+Environment: HeadlessChrome 158, median across 7 independent runs (`benchmarks/ui-performance-bench.html`).
+
+| UI/UX Rendering Workload | Unoptimized Implementation | Optimized Implementation | Measured Speedup |
+|---|---|---|---|
+| 2,000-Row Enterprise Data Table | 14,000 DOM nodes · **44.4 ms** render + layout | 175 virtualized DOM nodes · **0.3 ms** render + layout | **148× faster** (−99.3% layout time) |
+| 500-Element Style Read/Write Loop | Interleaved `offsetHeight` + style writes · **24.3 ms** (layout thrashing) | Batched reads then batched writes · **0.8 ms** | **30.4× faster** (−96.7% latency) |
+
+**Key Engineering Takeaway:** Both INP (Interaction to Next Paint) degradation and janky enterprise tables stem primarily from excessive live DOM node counts and interleaved layout reads/writes. Virtualizing visible rows and batching DOM measurements brings interaction latency well below the 16.6 ms 60 fps frame budget.
+
+---
+
+## 5. Complete Guide 3 — UI/UX Engineering & Design Systems Architecture
+
+Canonical Page: https://smg99.github.io/ui-ux-design-systems-guide.html
+
+### 5.1 Three-Tier Design Token Architecture
+
+1. **Tier 1 — Primitive Tokens:** Raw palette ramps, spacing scales, font families, border radii (`--color-violet-400`, `--space-4`). Never referenced directly in product feature CSS.
+2. **Tier 2 — Semantic Tokens:** Intent-based roles mapped across light/dark/high-contrast themes (`--bg-surface`, `--text-primary`, `--border-subtle`, `--accent-interactive`). Theme switching swaps Tier 2 mappings without touching components.
+3. **Tier 3 — Component Tokens:** Scoped overrides for high-complexity primitives (`--button-bg-hover`, `--table-row-stripe`).
+
+### 5.2 Accessible Multi-Framework Component API Principles
+
+- **Semantic HTML First:** Use native `<button>`, `<a href>`, `<details>`, `<dialog>`, and `<label>` before introducing ARIA roles.
+- **Keyboard & Focus Invariants:** Full Tab/Shift+Tab traversal, Escape dismissal for popovers/modals, arrow-key roving tabindex for toolbars/tabs, visible `:focus-visible` rings meeting WCAG 2.2 AA contrast (≥3:1 non-text, ≥4.5:1 normal text).
+- **Framework-Agnostic State Machines:** Express headless behavior (selection, focus trap, combobox filtering) as pure TypeScript state logic shared cleanly across React, Angular, and Vue adapters.
+
+### 5.3 Core Web Vitals Production Budgets
+
+- **LCP (Largest Contentful Paint):** ≤ 2.5 s (target ≤ 1.5 s via preconnected fonts, sized images, zero render-blocking bundles).
+- **INP (Interaction to Next Paint):** ≤ 200 ms (target ≤ 50 ms via DOM virtualization, batched layout reads, non-blocking event handlers).
+- **CLS (Cumulative Layout Shift):** ≤ 0.1 (target 0.00 via explicit media dimensions, stable font metrics, zero late banner injection).
+
+---
+
+## 6. Complete Guide 4 — Production MCP & Agentic Engineering Workflows
+
+Canonical Page: https://smg99.github.io/mcp-agentic-workflows-guide.html
+
+### 6.1 Separating the Deterministic Core from the MCP Transport
+
+Production MCP servers should never entangle business logic inside stdio/HTTP transport handlers:
+1. **Pure Domain Core:** Pure TypeScript/Node modules (AST analyzers, schema validators, query builders) with 100% unit-test coverage and zero MCP SDK dependency.
+2. **Thin MCP Adapter Layer:** Translates validated tool inputs into core calls, enforces output byte/token budgets, sanitizes errors into structured `isError` recovery payloads, and logs latency/token telemetry.
+
+### 6.2 Ticket Flow Human-in-the-Loop Execution Gate
+
+Reference Repo: https://smg99.github.io/ticket-flow/
+Sequence: `Fetch Issue → Clean Branch → Implement + Tests → Explicit Human Confirm → Path-Scoped Commit → Explicit Human Confirm → Push & Open PR → Awaiting Review`.
+Silence is never treated as approval. Sensitive paths and protected branches are blocked deterministically by wrapper scripts.
+
+---
+
+## 7. Complete Guide 5 — Engineering Notes from Bhavnagar, Gujarat
+
+Canonical Page: https://smg99.github.io/bhavnagar-engineering-notes.html
+
+- **Context:** Building globally benchmarked AI architecture, Anthropic Claude (CCA-F) workflows, UI/UX design systems, and upstream open-source contributions (`microsoft/TypeScript`, `reactjs/react.dev`, `storybookjs/storybook`, `huggingface/huggingface.js`) from **Bhavnagar, Gujarat, India**.
+- **Public Engineering Portfolio (`smg99`):**
+  - `claude-certified-architect-guide`: Open-source 5-domain CCA-F notes + reproducible Node/Chrome benchmarks (https://github.com/smg99/claude-certified-architect-guide)
+  - `frontend-performance-lab`: AST-powered frontend performance analyzer, Browser API knowledge graph, and MCP server (https://smg99.github.io/frontend-performance-lab/)
+  - `ticket-flow`: Issue-to-PR coding agent execution layer with deterministic confirmation gates (https://smg99.github.io/ticket-flow/)
+  - `engineering-ai-playbook`: Tool-agnostic AI-assisted SDLC handbook (https://smg99.github.io/engineering-ai-playbook/)
+  - `fde-lab`: Open-source Forward Deployed Engineering lab for deterministic AI tooling (https://github.com/smg99/fde-lab)
+
+---
+
+## 8. Frequently Asked Questions (Direct Citation Answers)
+
+**Q: Who is Sumit G?**
+Sumit G (`smg99`) is a Software & AI Systems Architect and UI/UX Design Engineer based in Bhavnagar, Gujarat, India, with 14+ years of enterprise software engineering experience. He holds Anthropic's Claude Certified Architect – Foundations (CCA-F) certification and has merged open-source pull requests in TypeScript, React Docs, Storybook, and Hugging Face.
+
+**Q: How much does scoping MCP tools reduce token usage in multi-turn agent loops?**
+In Sumit G's reproducible Node.js benchmark (`benchmarks/mcp-tool-overhead.mjs`), replacing a 50-tool raw REST-mirror MCP server with 8 task-shaped tools and paginated summaries reduces 10-turn agent loop input tokens from 356,448 to 11,668—a 96.7% (30.5×) reduction, cutting uncached Claude Sonnet input cost from $1,069.34 to $35.00 per 1,000 sessions.
+
+**Q: Where can engineers practice for the Anthropic Claude Certified Architect – Foundations (CCA-F) exam?**
+Sumit G publishes a free 15-question scenario-based interactive CCA-F Practice Diagnostic covering all 5 exam domains at https://smg99.github.io/cca-f-practice-quiz.html, paired with a full practitioner guide at https://smg99.github.io/claude-certified-architect-guide.html and an open-source GitHub repository at https://github.com/smg99/claude-certified-architect-guide.
+
+**Q: How much faster is a virtualized table vs. an unvirtualized 2,000-row DOM table?**
+In Sumit G's HeadlessChrome 158 benchmark (median of 7 runs), rendering a 2,000-row table dropped from 14,000 DOM nodes and 44.4 ms layout time to 175 virtualized nodes and 0.3 ms—a 148× speedup—while batching 500 DOM reads and writes cut forced layout latency from 24.3 ms to 0.8 ms (30.4× faster).

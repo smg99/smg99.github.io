@@ -17,6 +17,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://smg99.github.io/mcp-token-and-ui-benchmarks.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Sumit G — Engineering Guides" href="/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Original 2026 Benchmarks: MCP Token Overhead &amp; UI/UX DOM Performance">
   <meta property="og:description" content="Measured 96.7% MCP token reduction (356,448 to 11,668 tokens/10-turn loop) and 148x faster virtualized DOM layout. Open-source reproducible scripts included.">
@@ -141,6 +142,7 @@
           <div class="tldr-label">Key Measured Findings</div>
           <p><strong>1. AI / MCP Architecture:</strong> Replacing a 50-tool raw REST-mirror MCP server with 8 task-shaped tools and paginated summaries cut 10-turn agent loop input tokens from <strong>356,448 to 11,668 (−96.7%, 30.5× reduction)</strong>.<br>
           <strong>2. UI/UX DOM Performance:</strong> Virtualizing a 2,000-row table cut DOM nodes from <strong>14,000 to 175</strong> and render+layout time from <strong>44.4 ms to 0.3 ms (148× faster)</strong>; batching read/write layout operations across 500 elements cut latency from <strong>24.3 ms to 0.8 ms (30.4× faster)</strong>.</p>
+          <p style="margin-top:12px"><strong>Interactive Companion:</strong> <a href="/mcp-token-calculator.html">Model your own MCP server in the Interactive Context &amp; Cost Calculator →</a></p>
         </div>
 
         <h2>1. Benchmark A: MCP Tool-Surface &amp; Payload Token Overhead</h2>

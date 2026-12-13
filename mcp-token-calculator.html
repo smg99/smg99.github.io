@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0849SPC1DB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0849SPC1DB');
+  </script>
+  <script src="/assets/theme.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive MCP Context &amp; Token Cost Calculator — Sumit G</title>
+  <meta name="description" content="Free interactive Model Context Protocol (MCP) context-window and API cost calculator. Estimate 10-turn schema tax, tool payload bloat, prompt caching savings, and Claude Sonnet/Opus/Haiku costs per 1,000 sessions.">
+  <meta name="author" content="Sumit G">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://smg99.github.io/mcp-token-calculator.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Sumit G — Engineering Guides" href="/feed.xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smg99.github.io/mcp-token-calculator.html">
+  <meta property="og:title" content="Interactive MCP Context &amp; Token Cost Calculator">
+  <meta property="og:description" content="Model exact MCP tool-surface token overhead, context window utilization, prompt caching savings, and Claude API cost per 1,000 agent sessions.">
+  <meta property="og:image" content="https://smg99.github.io/assets/og/og-calc.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@thecalmengineer">
+  <meta name="twitter:title" content="Interactive MCP Context &amp; Token Cost Calculator">
+  <meta name="twitter:description" content="Model MCP tool schema tax, payload bloat, prompt caching savings, and Claude API spend per 1,000 sessions.">
+  <meta name="twitter:image" content="https://smg99.github.io/assets/og/og-calc.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/guide.css">
+  <style>
+    .presets{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+    .preset-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 14px;border-radius:999px;font:600 13px/1 'DM Sans',sans-serif;cursor:pointer}
+    .preset-btn:hover,.preset-btn.active{border-color:var(--accent);background:var(--panel2)}
+    .calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+    .calc-panel{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:24px}
+    .field{margin-bottom:18px}
+    .field:last-child{margin-bottom:0}
+    .field-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+    .field label{font-size:14px;font-weight:600;color:var(--text)}
+    .field-val{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--accent)}
+    input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+    select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:500 14px 'DM Sans',sans-serif}
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+    .kpi{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:16px}
+    .kpi-lbl{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .kpi-num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.04em;color:var(--text);line-height:1.1}
+    .kpi-sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+    .meter{margin:16px 0}
+    .meter-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .meter-track{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+    .meter-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
+    .delta-box{border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);border-radius:14px;padding:16px 18px;margin-top:16px}
+    .delta-box strong{color:var(--ok)}
+    .delta-box p{margin:6px 0 0;font-size:14px;color:var(--text)}
+    .share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .btn-sm{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:999px;font:600 13.5px/1 'DM Sans',sans-serif;cursor:pointer}
+    .btn-sm.primary{background:var(--accent);border-color:var(--accent);color:#09090b}
+    @media(max-width:780px){.calc-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr}}
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://smg99.github.io/mcp-token-calculator.html#app",
+        "name": "Interactive MCP Context & Token Cost Calculator",
+        "url": "https://smg99.github.io/mcp-token-calculator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "description": "Browser-based Model Context Protocol (MCP) token overhead and API cost calculator modeling schema tax, cumulative tool payload accumulation, and prompt caching savings.",
+        "author": { "@id": "https://smg99.github.io/#person" },
+        "image": "https://smg99.github.io/assets/og/og-calc.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://smg99.github.io/#person",
+        "name": "Sumit G",
+        "url": "https://smg99.github.io/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smg99.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "2026 Benchmarks", "item": "https://smg99.github.io/mcp-token-and-ui-benchmarks.html" },
+          { "@type": "ListItem", "position": 3, "name": "MCP Token Calculator", "item": "https://smg99.github.io/mcp-token-calculator.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">Sumit G<span>.</span></a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/claude-certified-architect-guide.html">CCA-F Guide</a>
+        <a href="/cca-f-practice-quiz.html">CCA-F Quiz</a>
+        <a href="/mcp-token-calculator.html" aria-current="page">MCP Calc</a>
+        <a href="/mcp-token-and-ui-benchmarks.html">Benchmarks</a>
+      </nav>
+    </header>
+
+    <main>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/mcp-token-and-ui-benchmarks.html">2026 Benchmarks</a> <span>/</span> <span>MCP Token Calculator</span>
+      </nav>
+
+      <article>
+        <div class="meta-row">
+          <span class="pill accent">Interactive Calculator · Shareable URLs</span>
+          <span class="pill">Backed by Open-Source Benchmark</span>
+          <span>Built by <a href="/">Sumit G</a></span>
+        </div>
+
+        <h1>MCP Context &amp; Token Cost Calculator</h1>
+        <p class="lead">Quantify the exact hidden tax of your Model Context Protocol (MCP) tool surface across multi-turn agent loops—and see the dollar impact of consolidating into task-shaped tools with paginated responses and prompt caching.</p>
+
+        <div class="presets" role="group" aria-label="Architecture presets">
+          <button class="preset-btn active" type="button" data-preset="rest50">50-Tool REST Mirror (Measured Baseline)</button>
+          <button class="preset-btn" type="button" data-preset="mid20">20-Tool Hybrid Server</button>
+          <button class="preset-btn" type="button" data-preset="opt8">8-Tool Task-Shaped Optimal</button>
+        </div>
+
+        <section class="calc-grid" aria-label="MCP calculator">
+          <div class="calc-panel">
+            <div class="field">
+              <div class="field-top"><label for="in-tools">Registered MCP Tools</label><span class="field-val" id="out-tools">50</span></div>
+              <input id="in-tools" type="range" min="1" max="100" step="1" value="50">
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="in-schema">Avg Schema Tokens / Tool</label><span class="field-val" id="out-schema">350</span></div>
+              <input id="in-schema" type="range" min="80" max="700" step="10" value="350">
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="in-turns">Agent Loop Turns / Session</label><span class="field-val" id="out-turns">10</span></div>
+              <input id="in-turns" type="range" min="1" max="30" step="1" value="10">
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="in-payload">Avg Tool Payload / Turn (tokens)</label><span class="field-val" id="out-payload">4,000</span></div>
+              <input id="in-payload" type="range" min="100" max="10000" step="50" value="4000">
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="in-model">Model Input Pricing Tier</label></div>
+              <select id="in-model">
+                <option value="3.0" selected>Claude Sonnet ($3.00 / 1M input tokens)</option>
+                <option value="15.0">Claude Opus ($15.00 / 1M input tokens)</option>
+                <option value="0.8">Claude Haiku ($0.80 / 1M input tokens)</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="toggle-row">
+                <label for="in-cache" style="font-size:14px;font-weight:600;color:var(--text)">Prompt Caching on Static Tool Prefix (90% read discount after turn 1)</label>
+                <input id="in-cache" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-panel" aria-live="polite">
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="kpi-lbl">Total Input Tokens / Session</div>
+                <div class="kpi-num" id="kpi-total">355,000</div>
+                <div class="kpi-sub" id="kpi-split">175K schema + 180K payloads</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Cost / 1,000 Sessions</div>
+                <div class="kpi-num" id="kpi-cost">$1,065.00</div>
+                <div class="kpi-sub" id="kpi-mode">Uncached input estimate</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Peak Turn Context Load</div>
+                <div class="kpi-num" id="kpi-peak">53,500</div>
+                <div class="kpi-sub">tokens sent on final turn</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Annualized (100K Sessions)</div>
+                <div class="kpi-num" id="kpi-annual">$106,500</div>
+                <div class="kpi-sub">input tokens alone</div>
+              </div>
+            </div>
+
+            <div class="meter">
+              <div class="meter-top"><span>Peak Turn vs 200K Context Window</span><strong id="meter-pct">26.8%</strong></div>
+              <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+            </div>
+
+            <div class="delta-box">
+              <strong>Task-Shaped Target (8 tools · 140 tok schema · 250 tok payload)</strong>
+              <p id="delta-copy">Consolidating to an 8-tool task-shaped surface would cut session input tokens by 96.6%.</p>
+            </div>
+
+            <div class="share-row">
+              <button class="btn-sm primary" type="button" id="btn-copy-link">Copy Shareable Scenario URL</button>
+              <a class="btn-sm" href="/mcp-token-and-ui-benchmarks.html">See Measured Benchmark →</a>
+            </div>
+          </div>
+        </section>
+
+        <h2>How the Multi-Turn Math Works</h2>
+        <p>Every tool definition registered on an MCP server is serialized on <strong>every turn</strong> (<code>T × tools × schemaTokens</code>), while every returned tool payload stays in message history and is re-billed on every subsequent turn (<code>payload × T × (T − 1) / 2</code>). That quadratic tail is why unpaginated REST dumps dominate agent spend far faster than developers expect.</p>
+
+        <aside class="author-box">
+          <h3>Reproduce the Baseline Locally</h3>
+          <p>Run the zero-dependency Node.js benchmark script behind this calculator in 2 seconds via <a href="https://github.com/smg99/claude-certified-architect-guide" target="_blank" rel="noopener noreferrer">smg99/claude-certified-architect-guide</a> or review the full <a href="/mcp-token-and-ui-benchmarks.html">2026 MCP &amp; UI/UX Benchmarks report</a>.</p>
+          <div class="author-links">
+            <a href="/mcp-token-and-ui-benchmarks.html">Read Full Benchmarks →</a>
+            <a href="/cca-f-practice-quiz.html">Take CCA-F Practice Quiz →</a>
+            <a href="/mcp-agentic-workflows-guide.html">MCP Production Playbook →</a>
+          </div>
+        </aside>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Sumit G · Bhavnagar, Gujarat, India</span>
+      <span><a href="/">Home</a> · <a href="/insights.html">All Guides</a> · <a href="/feed.xml">Atom Feed</a> · <a href="/llms.txt">llms.txt</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    var PRESETS = {
+      rest50: { tools: 50, schema: 350, turns: 10, payload: 4000, cache: false },
+      mid20:  { tools: 20, schema: 220, turns: 10, payload: 1200, cache: false },
+      opt8:   { tools: 8,  schema: 140, turns: 10, payload: 250,  cache: true }
+    };
+
+    var elTools = document.getElementById('in-tools');
+    var elSchema = document.getElementById('in-schema');
+    var elTurns = document.getElementById('in-turns');
+    var elPayload = document.getElementById('in-payload');
+    var elModel = document.getElementById('in-model');
+    var elCache = document.getElementById('in-cache');
+
+    function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+    function money(n) {
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n >= 1000 ? 0 : 2, maximumFractionDigits: n >= 1000 ? 0 : 2 });
+    }
+
+    function compute(tools, schema, turns, payload, pricePerM, useCache) {
+      var staticPrefix = tools * schema;
+      var schemaTotal = staticPrefix * turns;
+      var payloadTotal = payload * (turns * (turns - 1) / 2);
+      var totalTokens = schemaTotal + payloadTotal;
+      var peakTurn = staticPrefix + payload * Math.max(0, turns - 1);
+
+      var billableSchema = useCache
+        ? staticPrefix * 1.25 + staticPrefix * Math.max(0, turns - 1) * 0.10
+        : schemaTotal;
+      var effectiveTokens = billableSchema + payloadTotal;
+      var costPer1K = (effectiveTokens * 1000 / 1000000) * pricePerM;
+      return { schemaTotal: schemaTotal, payloadTotal: payloadTotal, totalTokens: totalTokens, peakTurn: peakTurn, costPer1K: costPer1K };
+    }
+
+    function update() {
+      var tools = Number(elTools.value);
+      var schema = Number(elSchema.value);
+      var turns = Number(elTurns.value);
+      var payload = Number(elPayload.value);
+      var price = Number(elModel.value);
+      var cache = elCache.checked;
+
+      document.getElementById('out-tools').textContent = fmt(tools);
+      document.getElementById('out-schema').textContent = fmt(schema);
+      document.getElementById('out-turns').textContent = fmt(turns);
+      document.getElementById('out-payload').textContent = fmt(payload);
+
+      var r = compute(tools, schema, turns, payload, price, cache);
+      var target = compute(8, 140, turns, 250, price, cache);
+
+      document.getElementById('kpi-total').textContent = fmt(r.totalTokens);
+      document.getElementById('kpi-split').textContent = fmt(r.schemaTotal) + ' schema + ' + fmt(r.payloadTotal) + ' payloads';
+      document.getElementById('kpi-cost').textContent = money(r.costPer1K);
+      document.getElementById('kpi-mode').textContent = cache ? 'With 90% static prefix cache reads' : 'Uncached input token estimate';
+      document.getElementById('kpi-peak').textContent = fmt(r.peakTurn);
+      document.getElementById('kpi-annual').textContent = money(r.costPer1K * 100);
+
+      var pct200k = Math.min(100, (r.peakTurn / 200000) * 100);
+      document.getElementById('meter-pct').textContent = pct200k.toFixed(1) + '%';
+      document.getElementById('meter-fill').style.width = pct200k.toFixed(1) + '%';
+
+      if (r.totalTokens > target.totalTokens * 1.05) {
+        var pctSave = ((r.totalTokens - target.totalTokens) / r.totalTokens) * 100;
+        var mult = r.totalTokens / Math.max(1, target.totalTokens);
+        var dollarSave = Math.max(0, r.costPer1K - target.costPer1K);
+        document.getElementById('delta-copy').textContent =
+          'Consolidating to 8 task-shaped tools cuts session tokens by ' + pctSave.toFixed(1) + '% (' + mult.toFixed(1) + '× smaller) and saves ' + money(dollarSave) + ' per 1,000 sessions.';
+      } else {
+        document.getElementById('delta-copy').textContent =
+          'Your current tool surface already matches or beats the 8-tool task-shaped benchmark target (' + fmt(r.totalTokens) + ' input tokens/session).';
+      }
+    }
+
+    function applyPreset(key) {
+      var p = PRESETS[key];
+      if (!p) return;
+      elTools.value = p.tools;
+      elSchema.value = p.schema;
+      elTurns.value = p.turns;
+      elPayload.value = p.payload;
+      elCache.checked = p.cache;
+      document.querySelectorAll('.preset-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-preset') === key);
+      });
+      update();
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(function (b) {
+      b.addEventListener('click', function () { applyPreset(b.getAttribute('data-preset')); });
+    });
+
+    [elTools, elSchema, elTurns, elPayload, elModel, elCache].forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.has('tools')) elTools.value = Math.min(100, Math.max(1, Number(params.get('tools')) || 50));
+    if (params.has('schema')) elSchema.value = Math.min(700, Math.max(80, Number(params.get('schema')) || 350));
+    if (params.has('turns')) elTurns.value = Math.min(30, Math.max(1, Number(params.get('turns')) || 10));
+    if (params.has('payload')) elPayload.value = Math.min(10000, Math.max(100, Number(params.get('payload')) || 4000));
+    if (params.has('model')) elModel.value = params.get('model');
+    if (params.has('cache')) elCache.checked = params.get('cache') === '1';
+
+    document.getElementById('btn-copy-link').addEventListener('click', function () {
+      var u = new URL(window.location.href);
+      u.searchParams.set('tools', elTools.value);
+      u.searchParams.set('schema', elSchema.value);
+      u.searchParams.set('turns', elTurns.value);
+      u.searchParams.set('payload', elPayload.value);
+      u.searchParams.set('model', elModel.value);
+      u.searchParams.set('cache', elCache.checked ? '1' : '0');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u.toString()).then(function () {
+          var b = document.getElementById('btn-copy-link');
+          b.textContent = 'Scenario URL Copied!';
+          setTimeout(function () { b.textContent = 'Copy Shareable Scenario URL'; }, 1600);
+        });
+      }
+    });
+
+    update();
+  })();
+  </script>
+</body>
+</html>

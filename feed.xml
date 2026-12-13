@@ -5,11 +5,27 @@
   <link href="https://smg99.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://smg99.github.io/" rel="alternate" type="text/html"/>
   <id>https://smg99.github.io/</id>
-  <updated>2026-12-13T05:00:00Z</updated>
+  <updated>2026-12-13T05:30:00Z</updated>
   <author>
     <name>Sumit G</name>
     <uri>https://smg99.github.io/</uri>
   </author>
+
+  <entry>
+    <title>Interactive Tool: Claude Certified Architect (CCA-F) 15-Question Practice Diagnostic</title>
+    <link href="https://smg99.github.io/cca-f-practice-quiz.html" rel="alternate" type="text/html"/>
+    <id>https://smg99.github.io/cca-f-practice-quiz.html</id>
+    <updated>2026-12-13T05:30:00Z</updated>
+    <summary>Free browser-based 15-question scenario practice diagnostic covering all 5 Anthropic CCA-F architecture domains with instant domain readiness bars and detailed engineering explanations.</summary>
+  </entry>
+
+  <entry>
+    <title>Interactive Tool: MCP Context &amp; Token Cost Calculator</title>
+    <link href="https://smg99.github.io/mcp-token-calculator.html" rel="alternate" type="text/html"/>
+    <id>https://smg99.github.io/mcp-token-calculator.html</id>
+    <updated>2026-12-13T05:20:00Z</updated>
+    <summary>Interactive calculator modeling multi-turn MCP schema tax, cumulative tool payload bloat, prompt caching discounts, and Claude Sonnet/Opus/Haiku API costs per 1,000 sessions with shareable URLs.</summary>
+  </entry>
 
   <entry>
     <title>Original 2026 Benchmarks: MCP Tool-Surface Token Overhead &amp; UI/UX DOM Layout</title>
