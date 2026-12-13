@@ -239,7 +239,8 @@
     .tag{display:inline-block;border:1px solid var(--line);padding:4px 9px;border-radius:999px;color:#d4d4d8;font-size:12px}
     .card-link{font-size:13.5px;font-weight:700;color:var(--accent);margin-top:14px}
 
-    .proof-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);font-size:14.5px}
+    .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+    .proof-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14.5px}
     .proof-table th,.proof-table td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
     .proof-table th{font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--panel2);color:var(--text)}
     .proof-table tr:last-child td{border-bottom:none}
@@ -296,16 +297,20 @@
     [data-theme="light"] .theme-switch-track{background:#6d28d9}
     [data-theme="light"] .theme-switch-thumb{transform:translateX(13px)}
 
+    .hero-grid > *,.grid-2 > *,.manifesto > *,.contact > *{min-width:0}
     .mobile-bar{display:none}
     @media(max-width:860px){
       .navlinks{display:none}
       .mobile-bar{display:flex;gap:8px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;scrollbar-width:none}
       .mobile-bar::-webkit-scrollbar{display:none}
       .mobile-bar a{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+      .hero{padding:44px 0 60px}
+      .hero h1{font-size:clamp(36px,10.5vw,52px)}
+      .hero p{font-size:16.5px}
       .hero-grid,.grid-2,.grid-4,.manifesto,.faq-grid,.contact{grid-template-columns:1fr}
       .section-head{display:block}
       .section-head p{margin-top:12px}
-      .orb{width:230px}
+      .orb{width:210px}
     }
     @media(prefers-reduced-motion:reduce){
       .orb,.orb:before,.orb:after,.orbit{animation:none}
@@ -384,6 +389,7 @@
           </a>
         </div>
 
+        <div class="table-scroll">
         <table class="proof-table" aria-label="Selected merged open-source pull requests">
           <thead>
             <tr>
@@ -415,6 +421,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       <section id="guides">
